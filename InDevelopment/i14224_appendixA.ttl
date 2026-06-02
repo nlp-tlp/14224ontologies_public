@@ -1,0 +1,3938 @@
+@prefix i14224: <https://iso14224.org/ontology/i14224/rdl/> .
+@prefix lis: <http://rds.posccaesar.org/ontology/lis14/rdl/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix cmnsav: <https://www.omg.org/spec/Commons/AnnotationVocabulary#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+
+<https://iso14224.org/ontology/i14224/ont/appendixA> rdf:type owl:Ontology ;
+    owl:versionIRI <https://iso14224.org/ontology/i14224/ont/appendixA/1.0> ;
+    owl:imports <https://iso14224.org/ontology/i14224/ont/clause3> ;
+    rdfs:label "ontology for equipment classes and equipment types from ISO 14224 Appendix A"@en ;
+    rdfs:comment "Equipment class and equipment type terms extracted from the Appendix A equipment-class attributes tables."@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+skos:altLabel rdf:type owl:AnnotationProperty .
+skos:definition rdf:type owl:AnnotationProperty .
+skos:example rdf:type owl:AnnotationProperty .
+skos:scopeNote rdf:type owl:AnnotationProperty .
+cmnsav:directSource rdf:type owl:AnnotationProperty .
+
+#################################################################
+#    Object properties
+#################################################################
+
+i14224:hasEquipmentCode rdf:type owl:ObjectProperty ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ()
+    ] ;
+    rdfs:range i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "hasEquipmentCode"@en ;
+    skos:definition "identifies the equipment code used for an equipment class or equipment type"@en .
+
+#################################################################
+#    Classes
+#################################################################
+
+i14224:EquipmentCode rdf:type owl:Class ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Equipment code"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of equipment codes used to identify ISO 14224 Appendix A equipment classes and equipment types"@en ;
+    skos:example ""@en ;
+    skos:scopeNote ""@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CombustionEngine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Combustion engines"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of combustion engines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Compressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Compressors"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricGenerator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric generators"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric generators"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:EG ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricMotor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric motors"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric motors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:EM ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GasTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Gas turbines"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of gas turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:GT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Pump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pumps"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:PU ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SteamTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Steam turbines"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of steam turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:ST ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Turboexpander rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Turboexpanders"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of turboexpanders"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:TE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BlowerAndFan rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Blowers and fans"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of blowers and fans"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LiquidExpander rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Liquid expanders"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of liquid expanders"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Mixer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Mixers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of mixers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Crane rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Cranes"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of cranes"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CR ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Heat exchangers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:HE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HeaterAndBoiler rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Heaters and boilers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of heaters and boilers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:HB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Vessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Vessels"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:VE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Piping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of piping"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:PI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Winch rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Winches"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of winches"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:WI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Swivel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Swivels"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of swivels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:SW ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Turret rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Turrets"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of turrets"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:TU ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Pipeline rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pipeline"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pipeline"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:StorageTank rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Storage tanks"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of storage tanks"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LoadingArm rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Loading arms"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of loading arms"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FilterAndStrainer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Filters and strainers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of filters and strainers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SteamEjector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Steam ejectors"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of steam ejectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TopsideOnshoreXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Xmas trees (topside/onshore)"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of xmas trees (topside/onshore)"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:UninterruptiblePowerSupply rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Uninterruptible power supply"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of uninterruptible power supply"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:UP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PowerTransformer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Power transformers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of power transformers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:PT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SwitchgearSwitchboardAndDistributionBoard rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Switchgears/switchboards and distribution boards"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of switchgears/switchboards and distribution boards"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FrequencyConverter rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Frequency converters"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of frequency converters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PowerCableAndTermination rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Power cables and terminations"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of power cables and terminations"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FireAndGasDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Fire and gas detectors"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of fire and gas detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:FG ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:InputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Input devices"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:IP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ControlUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Control units"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of control units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Valve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Valves"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:VA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Nozzle rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Nozzles"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of nozzles"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:NO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EvacuationEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Evacuation equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of evacuation equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FireFightingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Fire-fighting equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of fire-fighting equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:InertGasEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Inert-gas equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of inert-gas equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of subsea production control"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WellheadAndXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Xmas trees"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of xmas trees"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:WC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Riser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Risers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:PR ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Subsea pumps"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of subsea pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:SP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaProcessingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Subsea processing equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of subsea processing equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Template rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Templates"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of templates"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Manifold rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Manifolds"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of manifolds"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaPipeline rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pipelines"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pipelines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Flowline rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flowlines"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flowlines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaIsolationEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Subsea isolation equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of subsea isolation equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:InterventionTool rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Intervention tools"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of intervention tools"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricPowerDistribution rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric-power distribution"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric-power distribution"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BlowoutPreventer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Blowout preventer"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of blowout preventer"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:DE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TopDrive rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Top drive"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of top drive"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:DE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Derrick rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Derrick"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of derrick"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Drawworks rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Drawworks"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of drawworks"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MudPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Mud pumps"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of mud pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MudTreatmentEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Mud-treatment equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of mud-treatment equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Diverter rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Diverter"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of diverter"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ChokeManifold rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Choke manifold"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of choke manifold"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:StringMotionCompensator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "String-motion compensator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of string-motion compensator"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RiserCompensator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Riser compensator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of riser compensator"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CementingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Cementing equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of cementing equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DrillingAndCompletionRiser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Drilling and completion risers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of drilling and completion risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CrownAndTravellingBlock rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Crown and travelling blocks"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of crown and travelling blocks"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DownholeSafetyValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Downhole safety valves"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of downhole safety valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Casing rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Casing"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of casing"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Tubing rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Tubing"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of tubing"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Hanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hangers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Packer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Packers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of packers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricalSubmersiblePump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electrical submersible pumps"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electrical submersible pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DownholeSensor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Downhole sensors"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of downhole sensors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Wellhead rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wellheads"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wellheads"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoiledTubingSurfaceEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coiled tubing, surface equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coiled tubing, surface equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoiledTubingBOPAndControlSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coiled tubing, BOPs and control systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coiled tubing, BOPs and control systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoiledTubingOtherPressureControlEquipmentAndSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coiled tubing, other pressure-control equipment and systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coiled tubing, other pressure-control equipment and systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoiledTubingStringAndMechanicalBottomHoleAssembly rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coiled tubing, string and mechanical bottom hole assembly"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coiled tubing, string and mechanical bottom hole assembly"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoiledTubingStringAndElectricalBottomHoleAssembly rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coiled tubing, string and electrical bottom hole assembly"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coiled tubing, string and electrical bottom hole assembly"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WirelineSurfaceEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wireline, surface equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wireline, surface equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WirelineBOPAndControlSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wireline, BOPs and control systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wireline, BOPs and control systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WirelineOtherPressureControlEquipmentAndSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wireline, other pressure-control equipment and systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wireline, other pressure-control equipment and systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WirelineSlicklineBraidedCableAndBottomHoleAssembly rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wireline, slickline/braided cable and bottom-hole assembly"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wireline, slickline/braided cable and bottom-hole assembly"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WirelineElectricCableAndBottomHoleAssembly rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Wireline, electric cable and bottom-hole assembly"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of wireline, electric cable and bottom-hole assembly"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RigAssistedSnubbingSurfaceEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rig-assisted snubbing (RAS), surface equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rig-assisted snubbing (RAS), surface equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RigAssistedSnubbingBOPAndControlSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rig-assisted snubbing (RAS), BOPs and control systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rig-assisted snubbing (RAS), BOPs and control systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RigAssistedSnubbingOtherPressureControlEquipmentAndSystem rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rig-assisted snubbing (RAS), other pressure-control equipment and systems"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rig-assisted snubbing (RAS), other pressure-control equipment and systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RigAssistedSnubbingTubingAndBottomHoleAssembly rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rig-assisted snubbing (RAS), tubing and bottom-hole assemblies"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rig-assisted snubbing (RAS), tubing and bottom-hole assemblies"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AnchorWindlassAndMooringEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Anchor windlasses and mooring equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of anchor windlasses and mooring equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Thruster rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Thrusters"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of thrusters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DynamicPositioningEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Dynamic positioning equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of dynamic positioning equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TowingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Towing equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of towing equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:JackingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Jacking equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of jacking equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DeIcingEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "De-icing equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of de-icing equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HelicopterDeckWithEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Helicopter deck with equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of helicopter deck with equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HydraulicPowerUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hydraulic power units"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hydraulic power units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AirSupplyEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Air-supply equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of air-supply equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DeSuperheater rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "De-superheaters"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of de-superheaters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NitrogenSupplyEquipment rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Nitrogen-supply equipment"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of nitrogen-supply equipment"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HeatingCoolingMedia rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Heating/cooling media"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of heating/cooling media"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HVAC rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HVACs"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hVACs"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DieselEngineCombustionEngine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:CombustionEngine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Diesel engine combustion engine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of diesel engine combustion engines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OttoGasEngineCombustionEngine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:CombustionEngine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Otto (gas) engine combustion engine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of otto (gas) engine combustion engines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:GE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CentrifugalCompressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Compressor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Centrifugal compressor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of centrifugal compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ReciprocatingCompressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Compressor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Reciprocating compressor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of reciprocating compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ScrewCompressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Compressor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Screw compressor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of screw compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BlowerFanCompressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Compressor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Blowers/fans compressor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of blowers/fans compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AxialCompressor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Compressor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Axial compressor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of axial compressors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AX ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GasTurbineDrivenElectricGenerator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricGenerator ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Gas-turbine driven electric generator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of gas-turbine driven electric generators"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SteamTurbineDrivenElectricGenerator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricGenerator ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Steam-turbine driven electric generator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of steam-turbine driven electric generators"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TurboexpanderDrivenElectricGenerator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricGenerator ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Turboexpander driven electric generator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of turboexpander driven electric generators"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EngineDrivenElectricGenerator rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricGenerator ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Engine driven electric generator"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of engine driven electric generators"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:MD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AlternatingCurrentElectricMotor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricMotor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Alternating current electric motor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of alternating current electric motors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DirectCurrentElectricMotor rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ElectricMotor ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Direct current electric motor"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of direct current electric motors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:IndustrialGasTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:GasTurbine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Industrial gas turbine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of industrial gas turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:IN ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AeroDerivativeGasTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:GasTurbine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Aero-derivative gas turbine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of aero-derivative gas turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CentrifugalPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Pump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Centrifugal pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of centrifugal pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ReciprocatingPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Pump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Reciprocating pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of reciprocating pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RotaryPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Pump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rotary pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rotary pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MultiStageSteamTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SteamTurbine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Multi-stage steam turbine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of multi-stage steam turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:MS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SingleStageSteamTurbine rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SteamTurbine ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Single-stage steam turbine"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of single-stage steam turbines"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CentrifugalTurboexpander rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Turboexpander ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Centrifugal turboexpander"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of centrifugal turboexpanders"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AxialTurboexpander rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Turboexpander ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Axial turboexpander"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of axial turboexpanders"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AX ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectroHydraulicOperatedCrane rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Crane ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electro-hydraulic operated crane"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electro-hydraulic operated cranes"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DieselHydraulicOperatedCrane rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Crane ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Diesel hydraulic operated crane"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of diesel hydraulic operated cranes"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ShellAndTubeHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Shell and tube heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of shell and tube heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:ST ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PlateHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Plate heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of plate heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:P ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PlateFinHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Plate fin heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of plate fin heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DoublePipeHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Double pipe heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of double pipe heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BayonetHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Bayonet heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of bayonet heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BY ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PrintedCircuitHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Printed circuit heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of printed circuit heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AirCooledHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Air-cooled heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of air-cooled heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SpiralHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Spiral heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of spiral heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:S ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SpiralWoundHeatExchanger rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeatExchanger ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Spiral-wound heat exchanger"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of spiral-wound heat exchangers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SW ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DirectFiredHeater rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Direct-fired heater"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of direct-fired heaters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricHeater rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric heater"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric heaters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:EH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:IndirectHGFiredHeater rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Indirect HG-fired heater"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of indirect HG-fired heaters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:IF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HeaterTreater rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Heater treater"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of heater treaters"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NonHGFiredBoiler rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Non-HG-fired boiler"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of non-HG-fired boilers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:NF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricBoiler rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric boiler"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric boilers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:EB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HGFiredBoiler rdf:type owl:Class ;
+    rdfs:subClassOf i14224:HeaterAndBoiler ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HG-fired boiler"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hG-fired boilers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:StripperVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Stripper vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of stripper vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SeparatorVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Separator vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of separator vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CoalescerVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Coalescer vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of coalescer vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlashDrumVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flash drum vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flash drum vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ScrubberVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Scrubber vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of scrubber vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ContactorVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Contactor vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of contactor vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SurgeDrumVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Surge drum vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of surge drum vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HydrocycloneVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hydrocyclone vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hydrocyclone vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HY ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SlugCatcherVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Slug catcher vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of slug catcher vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AdsorberVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Adsorber vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of adsorber vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DryerVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Dryer vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of dryer vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DR ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PigTrapVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pig trap vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pig trap vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DistillationColumnVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Distillation column vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of distillation column vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SaturaterVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Saturater vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of saturater vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ReactorVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Reactor vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of reactor vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DeAeratorVessel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Vessel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "De-aerator vessel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of de-aerator vessels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CarbonSteelPiping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Piping ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Carbon steels piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of carbon steels pipings"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:StainlessSteelPiping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Piping ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Stainless steels piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of stainless steels pipings"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:ST ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HighStrengthLowAlloySteelPiping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Piping ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "High-strength low-alloy steels piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of high-strength low-alloy steels pipings"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:LO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TitaniumPiping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Piping ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Titanium piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of titanium pipings"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PolymerIncludingFibreReinforcedPiping rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Piping ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Polymers including fibre-reinforced piping"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of polymers including fibre-reinforced pipings"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricWinch rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Winch ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric winch"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric winchs"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:EW ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HydraulicWinch rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Winch ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hydraulic winch"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hydraulic winchs"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HW ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DisconnectableTurret rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Turret ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Disconnectable turret"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of disconnectable turrets"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PermanentTurret rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Turret ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Permanent turret"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of permanent turrets"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AxialSwivel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Swivel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Axial swivel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of axial swivels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AX ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ToroidalSwivel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Swivel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Toroidal swivel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of toroidal swivels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricSignalSwivel rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Swivel ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electric/signal swivel"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electric/signal swivels"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:ES ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DualUPSWithStandbyBypass rdf:type owl:Class ;
+    rdfs:subClassOf i14224:UninterruptiblePowerSupply ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Dual UPS with standby bypass; rectifier supplied from emergency power; bypass from main power system"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of dual UPS with standby bypass; rectifier supplied from emergency power; bypass from main power systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:UB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DualUPSWithoutBypass rdf:type owl:Class ;
+    rdfs:subClassOf i14224:UninterruptiblePowerSupply ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Dual UPS without bypass; rectifier supplied from emergency power"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of dual UPS without bypass; rectifier supplied from emergency powers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:UD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SingleUPSWithBypass rdf:type owl:Class ;
+    rdfs:subClassOf i14224:UninterruptiblePowerSupply ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Single UPS with bypass; rectifier supplied from emergency power; bypass from main power system"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of single UPS with bypass; rectifier supplied from emergency power; bypass from main power systems"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:US ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SingleUPSWithoutBypass rdf:type owl:Class ;
+    rdfs:subClassOf i14224:UninterruptiblePowerSupply ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Single UPS without bypass; rectifier supplied from emergency power"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of single UPS without bypass; rectifier supplied from emergency powers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:UT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OilImmersedPowerTransformer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:PowerTransformer ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Oil immersed power transformer"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of oil immersed power transformers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:OT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DryPowerTransformer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:PowerTransformer ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Dry power transformer"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of dry power transformers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FireDetectionDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Fire detection detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of fire detection detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SmokeCombustionFireDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Smoke/Combustion fire detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of smoke/Combustion fire detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HeatFireDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Heat fire detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of heat fire detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlameFireDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flame fire detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flame fire detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ManualPushbuttonFireDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Manual pushbutton fire detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of manual pushbutton fire detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BM ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OtherFireDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Other fire detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of other fire detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GasDetectionDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Gas detection detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of gas detection detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HydrocarbonGasDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hydrocarbon gas detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hydrocarbon gas detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ToxicGasDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Toxic gas detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of toxic gas detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OtherGasDetector rdf:type owl:Class ;
+    rdfs:subClassOf i14224:FireAndGasDetector ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Other gas detector"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of other gas detectors"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PressureInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pressure input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pressure input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LevelInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Level input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of level input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:LS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TemperatureInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Temperature input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of temperature input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlowInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flow input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flow input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SpeedInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Speed input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of speed input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:VibrationInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Vibration input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of vibration input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:VI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DisplacementInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Displacement input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of displacement input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AnalyserInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Analyser input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of analyser input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AN ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WeightInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Weight input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of weight input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:WE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CorrosionInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Corrosion input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of corrosion input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LimitSwitchInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Limit switch input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of limit switch input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:LP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OnOffPushbuttonInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "On/off (pushbutton) input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of on/off (pushbutton) input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OtherInputDevice rdf:type owl:Class ;
+    rdfs:subClassOf i14224:InputDevice ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Other input device"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of other input devices"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:OT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ProgrammableLogicController rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Programmable logic controller (PLC)"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of programmable logic controller (PLC)s"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:LC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ComputerControlLogicUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Computer control logic unit"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of computer control logic units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DistributedControlUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Distributed control unit"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of distributed control units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RelayControlLogicUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Relay control logic unit"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of relay control logic units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SolidStateControlLogicUnit rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Solid state control logic unit"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of solid state control logic units"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SingleLoopController rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Single-loop controller"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of single-loop controllers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ProgrammableAutomationController rdf:type owl:Class ;
+    rdfs:subClassOf i14224:ControlUnit ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Programmable automation controller (PAC)"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of programmable automation controller (PAC)s"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BallValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Ball valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of ball valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GateValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Gate valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of gate valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:GA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GlobeValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Globe valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of globe valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:GL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ButterflyValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Butterfly valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of butterfly valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PlugValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Plug valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of plug valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PG ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NeedleValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Needle valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of needle valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:NE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CheckValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Check valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of check valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DiaphragmValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Diaphragm valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of diaphragm valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlapperValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flapper valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flapper valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MultipleOrificeValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Multiple orifice valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of multiple orifice valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:MO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ThreeWayValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Three-way valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of three-way valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:WA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PSVConventionalValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PSV-conventional valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pSV-conventional valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PSVConventionalWithBellowValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PSV-conventional with bellow valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pSV-conventional with bellow valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SB ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PSVPilotOperatedValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PSV-pilot operated valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pSV-pilot operated valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SP ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PSVVacuumReliefValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PSV-vacuum relief valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pSV-vacuum relief valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SV ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PlugAndCageValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Plug and cage valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of plug and cage valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PC ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ExternalSleeveValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "External sleeve valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of external sleeve valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:ES ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DiscValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Disc valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of disc valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AxialFlowValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Axial flow valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of axial flow valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:AF ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PinchValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Pinch valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of pinch valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OtherValve rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Valve ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Other valve"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of other valves"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:OH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DelugeNozzle rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Nozzle ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Deluge nozzle"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of deluge nozzles"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DN ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SprinklerNozzle rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Nozzle ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Sprinkler nozzle"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of sprinkler nozzles"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SR ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WaterMistNozzle rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Nozzle ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Water mist nozzle"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of water mist nozzles"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:WM ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GaseousNozzle rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Nozzle ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Gaseous nozzle"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of gaseous nozzles"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:GA ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DirectHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Direct hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of direct hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:DH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DirectElectroHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Direct electro-hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of direct electro-hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:EH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MultiplexedElectroHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Multiplexed electro-hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of multiplexed electro-hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:MX ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DiscretePilotHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Discrete pilot hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of discrete pilot hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:PH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SequentialPilotedHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Sequential piloted hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of sequential piloted hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:SH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TelemetricHydraulicSubseaProductionControl rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaProductionControl ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Telemetric hydraulic subsea production control"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of telemetric hydraulic subsea production controls"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:TH ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:VerticalWellheadAndXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:WellheadAndXmasTree ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Vertical wellhead and Xmas tree"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of vertical wellhead and Xmas trees"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:VE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HorizontalWellheadAndXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:WellheadAndXmasTree ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Horizontal wellhead and Xmas tree"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of horizontal wellhead and Xmas trees"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RigidRiser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Riser ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rigid riser"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rigid risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlexibleRiser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Riser ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flexible riser"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flexible risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CentrifugalSubseaPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Centrifugal subsea pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of centrifugal subsea pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ReciprocatingSubseaPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Reciprocating subsea pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of reciprocating subsea pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RotarySubseaPump rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPump ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rotary subsea pump"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rotary subsea pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HydraulicallyDrivenTopDrive rdf:type owl:Class ;
+    rdfs:subClassOf i14224:TopDrive ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Hydraulically driven top drive"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of hydraulically driven top drives"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HD ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ElectricallyDrivenTopDrive rdf:type owl:Class ;
+    rdfs:subClassOf i14224:TopDrive ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Electrically driven top drive"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of electrically driven top drives"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:ED ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SurfaceBlowoutPreventer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:BlowoutPreventer ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Surface BOP"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of surface BOPs"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BT ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SubseaBlowoutPreventer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:BlowoutPreventer ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Subsea BOP"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of subsea BOPs"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:BS ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+#################################################################
+#    Named individuals
+#################################################################
+
+i14224:CE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CE"@en ;
+    skos:definition "equipment code CE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CO"@en ;
+    skos:definition "equipment code CO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EG rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "EG"@en ;
+    skos:definition "equipment code EG"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EM rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "EM"@en ;
+    skos:definition "equipment code EM"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "GT"@en ;
+    skos:definition "equipment code GT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PU rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PU"@en ;
+    skos:definition "equipment code PU"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ST rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "ST"@en ;
+    skos:definition "equipment code ST"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TE"@en ;
+    skos:definition "equipment code TE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CR rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CR"@en ;
+    skos:definition "equipment code CR"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HE"@en ;
+    skos:definition "equipment code HE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HB"@en ;
+    skos:definition "equipment code HB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:VE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "VE"@en ;
+    skos:definition "equipment code VE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PI"@en ;
+    skos:definition "equipment code PI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "WI"@en ;
+    skos:definition "equipment code WI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SW rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SW"@en ;
+    skos:definition "equipment code SW"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TU rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TU"@en ;
+    skos:definition "equipment code TU"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:UP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "UP"@en ;
+    skos:definition "equipment code UP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PT"@en ;
+    skos:definition "equipment code PT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FG rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "FG"@en ;
+    skos:definition "equipment code FG"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:IP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "IP"@en ;
+    skos:definition "equipment code IP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CL"@en ;
+    skos:definition "equipment code CL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:VA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "VA"@en ;
+    skos:definition "equipment code VA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "NO"@en ;
+    skos:definition "equipment code NO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CS"@en ;
+    skos:definition "equipment code CS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "WC"@en ;
+    skos:definition "equipment code WC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PR rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PR"@en ;
+    skos:definition "equipment code PR"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SP"@en ;
+    skos:definition "equipment code SP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DE"@en ;
+    skos:definition "equipment code DE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "GE"@en ;
+    skos:definition "equipment code GE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "RE"@en ;
+    skos:definition "equipment code RE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SC"@en ;
+    skos:definition "equipment code SC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BL"@en ;
+    skos:definition "equipment code BL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AX rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AX"@en ;
+    skos:definition "equipment code AX"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TD"@en ;
+    skos:definition "equipment code TD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SD"@en ;
+    skos:definition "equipment code SD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "MD"@en ;
+    skos:definition "equipment code MD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AC"@en ;
+    skos:definition "equipment code AC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DC"@en ;
+    skos:definition "equipment code DC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:IN rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "IN"@en ;
+    skos:definition "equipment code IN"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AD"@en ;
+    skos:definition "equipment code AD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "RO"@en ;
+    skos:definition "equipment code RO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "MS"@en ;
+    skos:definition "equipment code MS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SS"@en ;
+    skos:definition "equipment code SS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HO"@en ;
+    skos:definition "equipment code HO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DO"@en ;
+    skos:definition "equipment code DO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:P rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "P"@en ;
+    skos:definition "equipment code P"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PF"@en ;
+    skos:definition "equipment code PF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DP"@en ;
+    skos:definition "equipment code DP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BY rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BY"@en ;
+    skos:definition "equipment code BY"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PC"@en ;
+    skos:definition "equipment code PC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:S rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "S"@en ;
+    skos:definition "equipment code S"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DF"@en ;
+    skos:definition "equipment code DF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "EH"@en ;
+    skos:definition "equipment code EH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:IF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "IF"@en ;
+    skos:definition "equipment code IF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HT"@en ;
+    skos:definition "equipment code HT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "NF"@en ;
+    skos:definition "equipment code NF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "EB"@en ;
+    skos:definition "equipment code EB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "FB"@en ;
+    skos:definition "equipment code FB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SE"@en ;
+    skos:definition "equipment code SE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CA"@en ;
+    skos:definition "equipment code CA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "FD"@en ;
+    skos:definition "equipment code FD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SB"@en ;
+    skos:definition "equipment code SB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HY rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HY"@en ;
+    skos:definition "equipment code HY"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DR rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DR"@en ;
+    skos:definition "equipment code DR"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SA"@en ;
+    skos:definition "equipment code SA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DA"@en ;
+    skos:definition "equipment code DA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "LO"@en ;
+    skos:definition "equipment code LO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TI"@en ;
+    skos:definition "equipment code TI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PO"@en ;
+    skos:definition "equipment code PO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:EW rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "EW"@en ;
+    skos:definition "equipment code EW"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HW rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HW"@en ;
+    skos:definition "equipment code HW"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DT"@en ;
+    skos:definition "equipment code DT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TO"@en ;
+    skos:definition "equipment code TO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ES rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "ES"@en ;
+    skos:definition "equipment code ES"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:UB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "UB"@en ;
+    skos:definition "equipment code UB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:UD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "UD"@en ;
+    skos:definition "equipment code UD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:US rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "US"@en ;
+    skos:definition "equipment code US"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:UT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "UT"@en ;
+    skos:definition "equipment code UT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "OT"@en ;
+    skos:definition "equipment code OT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BS"@en ;
+    skos:definition "equipment code BS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BH"@en ;
+    skos:definition "equipment code BH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BF"@en ;
+    skos:definition "equipment code BF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BM rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BM"@en ;
+    skos:definition "equipment code BM"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BA"@en ;
+    skos:definition "equipment code BA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AB"@en ;
+    skos:definition "equipment code AB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AS"@en ;
+    skos:definition "equipment code AS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AO"@en ;
+    skos:definition "equipment code AO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PS"@en ;
+    skos:definition "equipment code PS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "LS"@en ;
+    skos:definition "equipment code LS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TS"@en ;
+    skos:definition "equipment code TS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FS rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "FS"@en ;
+    skos:definition "equipment code FS"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:VI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "VI"@en ;
+    skos:definition "equipment code VI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DI"@en ;
+    skos:definition "equipment code DI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AN rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AN"@en ;
+    skos:definition "equipment code AN"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "WE"@en ;
+    skos:definition "equipment code WE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "LP"@en ;
+    skos:definition "equipment code LP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PB rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PB"@en ;
+    skos:definition "equipment code PB"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:LC rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "LC"@en ;
+    skos:definition "equipment code LC"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "RL"@en ;
+    skos:definition "equipment code RL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SL"@en ;
+    skos:definition "equipment code SL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PA"@en ;
+    skos:definition "equipment code PA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "GA"@en ;
+    skos:definition "equipment code GA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:GL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "GL"@en ;
+    skos:definition "equipment code GL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BP rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BP"@en ;
+    skos:definition "equipment code BP"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PG rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PG"@en ;
+    skos:definition "equipment code PG"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:NE rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "NE"@en ;
+    skos:definition "equipment code NE"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:CH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "CH"@en ;
+    skos:definition "equipment code CH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FL rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "FL"@en ;
+    skos:definition "equipment code FL"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MO rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "MO"@en ;
+    skos:definition "equipment code MO"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WA rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "WA"@en ;
+    skos:definition "equipment code WA"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SV rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SV"@en ;
+    skos:definition "equipment code SV"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:AF rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "AF"@en ;
+    skos:definition "equipment code AF"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:OH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "OH"@en ;
+    skos:definition "equipment code OH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DN rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DN"@en ;
+    skos:definition "equipment code DN"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SR rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SR"@en ;
+    skos:definition "equipment code SR"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:WM rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "WM"@en ;
+    skos:definition "equipment code WM"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:DH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "DH"@en ;
+    skos:definition "equipment code DH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:MX rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "MX"@en ;
+    skos:definition "equipment code MX"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:PH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "PH"@en ;
+    skos:definition "equipment code PH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:SH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "SH"@en ;
+    skos:definition "equipment code SH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:TH rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "TH"@en ;
+    skos:definition "equipment code TH"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RI rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "RI"@en ;
+    skos:definition "equipment code RI"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HD rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "HD"@en ;
+    skos:definition "equipment code HD"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:ED rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "ED"@en ;
+    skos:definition "equipment code ED"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:BT rdf:type owl:NamedIndividual ,
+                  i14224:EquipmentCode ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "BT"@en ;
+    skos:definition "equipment code BT"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
