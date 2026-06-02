@@ -511,16 +511,42 @@ i14224:SubseaProductionControl rdf:type owl:Class ;
 i14224:WellheadAndXmasTree rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Xmas trees"@en ;
+    rdfs:label "Well heads and xmas trees"@en ;
     rdfs:seeAlso ""@en ;
     skos:altLabel ""@en ;
-    skos:definition "class of xmas trees"@en ;
+    skos:definition "class of well head and xmas trees"@en ;
     skos:example ""@en ;
     skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     i14224:hasEquipmentCode i14224:WC ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:Riser rdf:type owl:Class ;
+i14224:VerticalWellheadAndXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:WellheadAndXmasTree ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Vertical wellhead and Xmas tree"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of vertical wellhead and Xmas trees"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:VE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:HorizontalWellheadAndXmasTree rdf:type owl:Class ;
+    rdfs:subClassOf i14224:WellheadAndXmasTree ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Horizontal wellhead and Xmas tree"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of horizontal wellhead and Xmas trees"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:HO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Risers rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
     rdfs:label "Risers"@en ;
@@ -532,7 +558,33 @@ i14224:Riser rdf:type owl:Class ;
     i14224:hasEquipmentCode i14224:PR ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:SubseaPump rdf:type owl:Class ;
+i14224:RigidRiser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Riser ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rigid riser"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rigid risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RI ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:FlexibleRiser rdf:type owl:Class ;
+    rdfs:subClassOf i14224:Riser ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Flexible riser"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of flexible risers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:FL ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .    
+
+i14224:SubseaPumps rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
     rdfs:label "Subsea pumps"@en ;
@@ -544,26 +596,44 @@ i14224:SubseaPump rdf:type owl:Class ;
     i14224:hasEquipmentCode i14224:SP ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:SubseaProcessingEquipment rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
+
+i14224:CentrifugalSubseaPumps rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPumps ,
+                    i14224:EquipmentType ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Subsea processing equipment"@en ;
+    rdfs:label "Centrifugal subsea pumps"@en ;
     rdfs:seeAlso ""@en ;
     skos:altLabel ""@en ;
-    skos:definition "class of subsea processing equipment"@en ;
+    skos:definition "class of centrifugal subsea pumps"@en ;
     skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:CE ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:Template rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
+i14224:ReciprocatingSubseaPumps rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPumps ,
+                    i14224:EquipmentType ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Templates"@en ;
+    rdfs:label "Reciprocating subsea pumps"@en ;
     rdfs:seeAlso ""@en ;
     skos:altLabel ""@en ;
-    skos:definition "class of templates"@en ;
+    skos:definition "class of reciprocating subsea pumps"@en ;
     skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RE ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:RotarySubseaPumps rdf:type owl:Class ;
+    rdfs:subClassOf i14224:SubseaPumps ,
+                    i14224:EquipmentType ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Rotary subsea pumps"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of rotary subsea pumps"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
+    i14224:hasEquipmentCode i14224:RO ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
 i14224:Manifold rdf:type owl:Class ;
@@ -733,16 +803,6 @@ i14224:StringMotionCompensator rdf:type owl:Class ;
     skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:RiserCompensator rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Riser compensator"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of riser compensator"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
 i14224:CementingEquipment rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
@@ -755,16 +815,7 @@ i14224:CementingEquipment rdf:type owl:Class ;
     skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:DrillingAndCompletionRiser rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Drilling and completion risers"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of drilling and completion risers"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
 
 i14224:CrownAndTravellingBlock rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
@@ -854,16 +905,7 @@ i14224:DownholeSensor rdf:type owl:Class ;
     skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:Wellhead rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Wellheads"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of wellheads"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
 
 i14224:CoiledTubingSurfaceEquipment rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
@@ -2915,96 +2957,10 @@ i14224:TelemetricHydraulicSubseaProductionControl rdf:type owl:Class ;
     i14224:hasEquipmentCode i14224:TH ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:VerticalWellheadAndXmasTree rdf:type owl:Class ;
-    rdfs:subClassOf i14224:WellheadAndXmasTree ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Vertical wellhead and Xmas tree"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of vertical wellhead and Xmas trees"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:VE ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:HorizontalWellheadAndXmasTree rdf:type owl:Class ;
-    rdfs:subClassOf i14224:WellheadAndXmasTree ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Horizontal wellhead and Xmas tree"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of horizontal wellhead and Xmas trees"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:HO ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:RigidRiser rdf:type owl:Class ;
-    rdfs:subClassOf i14224:Riser ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Rigid riser"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of rigid risers"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:RI ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:FlexibleRiser rdf:type owl:Class ;
-    rdfs:subClassOf i14224:Riser ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Flexible riser"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of flexible risers"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:FL ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:CentrifugalSubseaPump rdf:type owl:Class ;
-    rdfs:subClassOf i14224:SubseaPump ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Centrifugal subsea pump"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of centrifugal subsea pumps"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:CE ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
-
-i14224:ReciprocatingSubseaPump rdf:type owl:Class ;
-    rdfs:subClassOf i14224:SubseaPump ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Reciprocating subsea pump"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of reciprocating subsea pumps"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:RE ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
-
-i14224:RotarySubseaPump rdf:type owl:Class ;
-    rdfs:subClassOf i14224:SubseaPump ,
-                    i14224:EquipmentType ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Rotary subsea pump"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of rotary subsea pumps"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment type in an ISO 14224 Appendix A type-classification table"@en ;
-    i14224:hasEquipmentCode i14224:RO ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
 i14224:HydraulicallyDrivenTopDrive rdf:type owl:Class ;
     rdfs:subClassOf i14224:TopDrive ,
