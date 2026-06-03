@@ -84,6 +84,8 @@ i14224:equipment_class_level rdf:type owl:AnnotationProperty ;
 #    Equipment code individuals
 #################################################################
 
+
+
 i14224:AB
     rdf:type owl:NamedIndividual , i14224:EquipmentCode ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
@@ -952,19 +954,7 @@ i14224:NoEquipmentCodeSpecified
     skos:definition "no equipment code is specified for this equipment class in ISO 14224 Appendix A"@en ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:P
-    rdf:type owl:NamedIndividual , i14224:EquipmentCode ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "P"@en ;
-    skos:definition "equipment code P"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
-
-i14224:S
-    rdf:type owl:NamedIndividual , i14224:EquipmentCode ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "S"@en ;
-    skos:definition "equipment code S"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+  
 
 #################################################################
 #    Equipment classes - Level 6
