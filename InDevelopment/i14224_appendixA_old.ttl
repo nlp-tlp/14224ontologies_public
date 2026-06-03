@@ -42,7 +42,7 @@ i14224:hasEquipmentCode rdf:type owl:ObjectProperty ;
     skos:definition "identifies the equipment code used for an equipment class or equipment type"@en .
 
 #################################################################
-#    Classes
+#    General Classes
 #################################################################
 
 i14224:EquipmentCode rdf:type owl:Class ;
@@ -53,6 +53,25 @@ i14224:EquipmentCode rdf:type owl:Class ;
     skos:definition "class of equipment codes used to identify ISO 14224 Appendix A equipment classes and equipment types"@en ;
     skos:example ""@en ;
     skos:scopeNote ""@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+#################################################################
+#    Equipment Classes
+#################################################################    
+
+#################################################################
+#    By Rotating category
+#################################################################   
+
+i14224:BlowerAndFan rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Blowers and fans"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of blowers and fans"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
 i14224:CombustionEngine rdf:type owl:Class ;
@@ -77,6 +96,18 @@ i14224:Compressor rdf:type owl:Class ;
     skos:example ""@en ;
     skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
     i14224:hasEquipmentCode i14224:CO ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Crane rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Cranes"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of cranes"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    i14224:hasEquipmentCode i14224:CR ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
 i14224:ElectricGenerator rdf:type owl:Class ;
@@ -115,6 +146,28 @@ i14224:GasTurbine rdf:type owl:Class ;
     i14224:hasEquipmentCode i14224:GT ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
+i14224:LiquidExpander rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Liquid expanders"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of liquid expanders"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+i14224:Mixer rdf:type owl:Class ;
+    rdfs:subClassOf i14224:EquipmentClass ;
+    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
+    rdfs:label "Mixers"@en ;
+    rdfs:seeAlso ""@en ;
+    skos:altLabel ""@en ;
+    skos:definition "class of mixers"@en ;
+    skos:example ""@en ;
+    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
+    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .    
+
 i14224:Pump rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
@@ -151,50 +204,12 @@ i14224:Turboexpander rdf:type owl:Class ;
     i14224:hasEquipmentCode i14224:TE ;
     cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:BlowerAndFan rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Blowers and fans"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of blowers and fans"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:LiquidExpander rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Liquid expanders"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of liquid expanders"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:Mixer rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Mixers"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of mixers"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
 
-i14224:Crane rdf:type owl:Class ;
-    rdfs:subClassOf i14224:EquipmentClass ;
-    rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixA> ;
-    rdfs:label "Cranes"@en ;
-    rdfs:seeAlso ""@en ;
-    skos:altLabel ""@en ;
-    skos:definition "class of cranes"@en ;
-    skos:example ""@en ;
-    skos:scopeNote "equipment class at ISO 14224 taxonomy level 6"@en ;
-    i14224:hasEquipmentCode i14224:CR ;
-    cmnsav:directSource "ISO 14224:2023 Appendix A"@en .
+
+
+
 
 i14224:HeatExchanger rdf:type owl:Class ;
     rdfs:subClassOf i14224:EquipmentClass ;
