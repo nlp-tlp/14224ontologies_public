@@ -14,7 +14,7 @@ Checks an Excel FMEA worksheet for rows where the ISO 14224 failure mode (FM) co
 
 The spreadsheet contains FMEA data from an actual plant. The table has inconsistent use of colour and formats. An extract is shown below.
 
-![Diagram](fmeaTableImage.JPG)
+![Diagram](../private/fmeaTableImage.JPG)
 
 # Test 1
 
