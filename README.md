@@ -30,8 +30,9 @@ The purposes of this repo are:
 
 1. to provide **stable** Linked Data and IRIs for:
 
-- 53 terms used in the Terms and Definitions (Clause 3) section of ISO 14224, and 
-- Text in tables relating to the classification of failure modes, failure mechanisms and failure causes contained in Appendix B, of the ISO 14224:2016 standard. 
+- 53 terms used in the Terms and Definitions (Clause 3) section of ISO 14224, 
+- Data modelling the text in tables relating to the classification of failure modes, failure mechanisms and failure causes contained in Appendix B, of the ISO 14224:2016 standard.
+- Data modelling the text in Tables in Appendix A on Equipment Classes (Level 6 and 7). 
 
 The namespace iso14224.org has been purchased by the GitHub repo owner for this purpose.
 
