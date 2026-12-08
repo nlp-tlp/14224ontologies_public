@@ -28,8 +28,8 @@ Replace MaintenanceActivity with Maintenance
 
 ## Modelling reminders
 
-- Check all members of a skos:Collection are skos:Concepts
-- skos:Collection is a skos:Concept
+- Check all members of a skos:Collection are skos:Concepts or skos:Collections
+- skos:Collection is disjoint with skos:Concept; a collection is not a concept
 - Have rules on when to use skos:Collection and when to use 2nd order class concepts.
 - when choosing names for skos:Collection put an 's' at the end is good practice but don't do this for owl:Class
 - avoid creating bespoke data and object properties in skos vocabularies
