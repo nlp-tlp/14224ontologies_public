@@ -85,13 +85,17 @@ def build_equipment_code_lookup(ref: Graph) -> Dict[str, URIRef]:
 
 
 def build_failure_mode_code_lookup(ref: Graph) -> Dict[str, URIRef]:
-    """Return mapping from failure mode code, e.g. 'FTF', to ISO 14224 failure mode individual."""
+    """Return mapping from failure mode code, e.g. 'FTF', to its ISO 14224 individual."""
     lookup: Dict[str, URIRef] = {}
-    for subject in ref.subjects(RDF.type, I14224.FailureMode):
-        for label in ref.objects(subject, RDFS.label):
-            code = clean_text(label).upper()
-            if re.fullmatch(r"[A-Z0-9]{2,5}", code):
-                lookup[code] = subject
+    for mode_type, code_property in (
+        (I14224.FailureMode, RDFS.label),
+        (I14224.FailureModeCode, SKOS.notation),
+    ):
+        for subject in ref.subjects(RDF.type, mode_type):
+            for value in ref.objects(subject, code_property):
+                code = clean_text(value).upper()
+                if re.fullmatch(r"[A-Z0-9]{2,5}", code):
+                    lookup[code] = subject
     return lookup
 
 
