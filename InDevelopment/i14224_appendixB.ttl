@@ -73,7 +73,6 @@ rdfs:range i14224:FailureModeCode .
 
 ###  https://iso14224.org/ontology/i14224/rdl/FailureModeCode
 i14224:FailureModeCode rdf:type owl:Class ;
-                       rdfs:subClassOf i14224:FailureMechanism ;
                        rdfs:label "Failure mode code" .
 
 ###  https://iso14224.org/ontology/i14224/rdl/FailureCauseByType
