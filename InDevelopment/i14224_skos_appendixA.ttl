@@ -250,7 +250,8 @@ vocab:EquipmentCategory
         vocab:RotatingEquipment,
         vocab:MechanicalEquipment,
         vocab:ElectricalEquipment,
-        vocab:SafetyAndControlEquipment ;
+        vocab:SafetyAndControlEquipment,
+        vocab:SubseaEquipment ;
     skos:inScheme vocab:appendixA .
 
 vocab:RotatingEquipment
