@@ -76,61 +76,61 @@ i14224skos:TaxonomicLevels
         i14224skos:PlantOrUnit,
         i14224skos:SectionOrSystem,
         i14224skos:EquipmentUnit,
-        i14224skos:EquipmentUnit,
+        i14224skos:SubUnit,
         i14224skos:ComponentOrMaintainableItem,
         i14224skos:Part .
 
 i14224skos:Industry
     a skos:Concept ;
-    skos:prefLabel "Industry"@en ;  
+    skos:prefLabel "industry"@en ;  
     i14224skos:taxonomicLevelNumber "Level 1" ;
     skos:definition "Type of main industry."@en .
 
 i14224skos:BusinessCategory
     a skos:Concept ;
-    skos:prefLabel "Business category"@en ;
+    skos:prefLabel "business category"@en ;
     i14224skos:taxonomicLevelNumber "Level 2" ;
     skos:definition "Type of business category."@en .
 
 i14224skos:Installation
     a skos:Concept ;
-    skos:prefLabel "Installation"@en ;  
+    skos:prefLabel "installation"@en ;  
     i14224skos:taxonomicLevelNumber "Level 3" ;
     skos:definition "Type of installation."@en .
 
 i14224skos:PlantOrUnit
     a skos:Concept ;
-    skos:prefLabel "Plant or unit"@en ;  
+    skos:prefLabel "plant or unit"@en ;  
     i14224skos:taxonomicLevelNumber "Level 4" ;
     skos:definition "Type of plant or unit."@en .
 
 i14224skos:SectionOrSystem
     a skos:Concept ;
-    skos:prefLabel "Section or system"@en ;  
+    skos:prefLabel "section or system"@en ;  
     i14224skos:taxonomicLevelNumber "Level 5" ;
     skos:definition "Type of section or system."@en .
 
 i14224skos:EquipmentUnit
     a skos:Concept ;
-    skos:prefLabel "Equipment unit"@en ;  
+    skos:prefLabel "equipment unit"@en ;  
     i14224skos:taxonomicLevelNumber "Level 6" ;
     skos:definition "Type of equipment unit."@en .
 
 i14224skos:SubUnit
     a skos:Concept ;
-    skos:prefLabel "Sub-unit"@en ;  
+    skos:prefLabel "subunit"@en ;  
     i14224skos:taxonomicLevelNumber "Level 7" ;
     skos:definition "Type of subunit."@en .
 
 i14224skos:ComponentOrMaintainableItem
     a skos:Concept ;
-    skos:prefLabel "Component or maintainable item"@en ;  
+    skos:prefLabel "component or maintainable item"@en ;  
     i14224skos:taxonomicLevelNumber "Level 8" ;
     skos:definition "Type of component or maintainable item."@en .
 
 i14224skos:Part
     a skos:Concept ;
-    skos:prefLabel "Part"@en ;  
+    skos:prefLabel "part"@en ;  
     i14224skos:taxonomicLevelNumber "Level 9" ;
     skos:definition "Type of part."@en .
 
@@ -170,11 +170,11 @@ i14224skos:TaxonomicLevel6Concepts
         i14224skos:FrequencyConverterClass,
         i14224skos:PowerCableAndTerminationClass,
         i14224skos:PowerTransformerClass,
-        i14224skos:Switchgear,
-        i14224skos:UninterruptiblePowerSupply,
+        i14224skos:SwitchgearClass,
+        i14224skos:UninterruptiblePowerSupplyClass,
         i14224skos:ControlLogicUnitClass,
         i14224skos:EmergencyCommunicationEquipmentClass,
-        i14224skos:EscapeAndEvacuationEquipment,
+        i14224skos:EscapeAndEvacuationEquipmentClass,
         i14224skos:FireAndGasDetectorClass,
         i14224skos:FireFightingEquipmentClass,
         i14224skos:FlareIgnitionClass,
@@ -548,7 +548,7 @@ i14224skos:SwitchgearClass
     i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
 
 ### https://iso14224.org/skos/UninterruptiblePowerSupplyClass
-i14224skos:UninterruptiblePowerSupply
+i14224skos:UninterruptiblePowerSupplyClass
     a skos:Concept ;
     skos:broader i14224skos:EquipmentClass ;
     skos:prefLabel "Uninterruptible power supply class"@en ;
