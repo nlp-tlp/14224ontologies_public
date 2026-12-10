@@ -1839,7 +1839,7 @@ vocab:SmokeCombustionFireDetector
     vocab:mapsToTerm vocab:EquipmentType ;
     vocab:taxonomicLevelNumber "Level 7" ;
     vocab:taxonomicClassificationLevel vocab:SubUnit ;
-    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    vocab:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
     skos:broader vocab:FireDetectorClass ;
     skos:notation "BS"^^vocab:14224EqCodeLevel7 .
 
