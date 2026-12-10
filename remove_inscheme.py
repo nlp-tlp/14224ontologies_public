@@ -1,8 +1,8 @@
 from pathlib import Path
 
 # Specify input and output files
-input_file = Path("inDevelopment/i14224_skos_clause3.ttl")
-output_file = Path("inDevelopment/i14224_skos_clause3_updated.ttl")
+input_file = Path("InDevelopment/i14224_skos_clause3.ttl")
+output_file = Path("InDevelopment/i14224_skos_clause3_updated.ttl")
 
 # Specify the statement to remove
 target = "skos:inScheme vocab:StandardISO14224 ;"
