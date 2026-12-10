@@ -1,6 +1,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix i14224skos: <https://iso14224.org/skos/> .
+@prefix vocab: <https://iso14224.org/skos/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -9,8 +9,9 @@
 @prefix schema: <http://schema.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
-<https://iso14224.org/skos/appendixA> a owl:Ontology ;
-    owl:versionIRI <https://iso14224.org/skos/appendixA/1.0> ;
+<https://iso14224.org/skos/appendixA> a skos:ConceptScheme , owl:Ontology ;
+    dcterms:title "ISO 14224 Appendix A Vocabulary"@en ;
+    dcterms:description "A SKOS vocabulary of terms from ISO 14224 Appendix A."@en ;
     dcterms:creator <https://orcid.org/0000-0002-7336-3932> ;
     dcterms:license <https://github.com/nlp-tlp/14224ontologies_public/blob/main/LICENSE> ;
     dcterms:rights "See github"@en ;
@@ -23,207 +24,265 @@
 #    Annotation properties required for Appendix A terms
 #################################################################
 
-i14224skos:mapsToTerm
+vocab:mapsToTerm
     a rdf:Property ;
     skos:prefLabel "maps to term"@en ;
+    skos:inScheme vocab:appendixA ;
     rdfs:comment "maps to which term and definition in I14224 Clause 3."@en .
 
-i14224skos:taxonomicClassificationLevel
+vocab:taxonomicClassificationLevel
     a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "taxonomic classification level"@en ;    
     rdfs:comment "see Clause 8.2 Figure 3 Taxonomic classification with taxonomic levels."@en .
 
-i14224skos:taxonomicLevelNumber
+vocab:taxonomicLevelNumber
     a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "taxonomic level number"@en ;
     rdfs:comment "see Clause 8.2 Figure 3 Taxonomic classification with taxonomic levels."@en .
 
-i14224skos:hasEquipmentCode
+vocab:hasEquipmentCode
     a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "has equipment code"@en ;
     rdfs:comment "indicates the equipment code associated with the equipment unit."@en .
 
-i14224skos:hasEquipmentCategory
+vocab:hasEquipmentCategory
     a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "has equipment category"@en ;
     rdfs:comment "indicates the equipment category associated with the equipment unit."@en .  
+
+vocab:hasEquipmentClass
+    a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "has equipment class"@en ;
+    rdfs:comment "indicates the equipment class associated with the equipment unit."@en .     
 
 #################################################################
 #    Data types required for Appendix A terms
 #################################################################
 
-i14224skos:14224EqCodeLevel6
+vocab:14224EqCodeLevel6
     a rdfs:Datatype ;
     rdfs:label "ISO 14224 equipment code at Level 6"@en .
 
-i14224skos:14224EqCodeLevel7
+vocab:14224EqCodeLevel7
     a rdfs:Datatype ;
     rdfs:label "ISO 14224 equipment code at Level 7"@en .
 
+#################################################################
+#    Concepts and Properties required the standard uses different levels of granularity in different sections
+#################################################################
+
+vocab:hasSourceBroaderConcept
+    a rdf:Property ;
+    skos:inScheme vocab:appendixA ;
+    rdfs:label "has source broader concept"@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    skos:definition "Relates a concept to the broader concept under which it is classified in the source standard."@en .
+
+vocab:FireDetectorClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Fire detector"@en ;
+    skos:broader vocab:FireAndGasDetectorClass .
+
+vocab:GasDetectorClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Gas detector"@en ;
+    skos:broader vocab:FireAndGasDetectorClass .
 
 #################################################################
 #    Taxonomic levels
 #################################################################
 
-i14224skos:TaxonomicLevels
+vocab:TaxonomicLevels
     a skos:Collection ;
     skos:prefLabel "Taxonomic levels"@en ;
     skos:definition "The taxonomic levels used in the ISO 14224 classification as defined in Clause 8 Figure 3."@en ;
     skos:member 
-        i14224skos:Industry,
-        i14224skos:BusinessCategory,
-        i14224skos:Installation,
-        i14224skos:PlantOrUnit,
-        i14224skos:SectionOrSystem,
-        i14224skos:EquipmentUnit,
-        i14224skos:EquipmentUnit,
-        i14224skos:ComponentOrMaintainableItem,
-        i14224skos:Part .
+        vocab:Industry,
+        vocab:BusinessCategory,
+        vocab:Installation,
+        vocab:PlantOrUnit,
+        vocab:SectionOrSystem,
+        vocab:EquipmentUnit,
+        vocab:SubUnit,
+        vocab:ComponentOrMaintainableItem,
+        vocab:Part .
 
-i14224skos:Industry
+vocab:Industry
     a skos:Concept ;
-    skos:prefLabel "Industry"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 1" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "industry"@en ;  
+    vocab:taxonomicLevelNumber "Level 1" ;
     skos:definition "Type of main industry."@en .
 
-i14224skos:BusinessCategory
+vocab:BusinessCategory
     a skos:Concept ;
-    skos:prefLabel "Business category"@en ;
-    i14224skos:taxonomicLevelNumber "Level 2" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "business category"@en ;
+    vocab:taxonomicLevelNumber "Level 2" ;
     skos:definition "Type of business category."@en .
 
-i14224skos:Installation
+vocab:Installation
     a skos:Concept ;
-    skos:prefLabel "Installation"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 3" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "installation"@en ;  
+    vocab:taxonomicLevelNumber "Level 3" ;
     skos:definition "Type of installation."@en .
 
-i14224skos:PlantOrUnit
+vocab:PlantOrUnit
     a skos:Concept ;
-    skos:prefLabel "Plant or unit"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 4" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "plant or unit"@en ;  
+    vocab:taxonomicLevelNumber "Level 4" ;
     skos:definition "Type of plant or unit."@en .
 
-i14224skos:SectionOrSystem
+vocab:SectionOrSystem
     a skos:Concept ;
-    skos:prefLabel "Section or system"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 5" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "section or system"@en ;  
+    vocab:taxonomicLevelNumber "Level 5" ;
     skos:definition "Type of section or system."@en .
 
-i14224skos:EquipmentUnit
+vocab:EquipmentUnit
     a skos:Concept ;
-    skos:prefLabel "Equipment unit"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 6" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "equipment unit"@en ;  
+    vocab:taxonomicLevelNumber "Level 6" ;
     skos:definition "Type of equipment unit."@en .
 
-i14224skos:SubUnit
+vocab:SubUnit
     a skos:Concept ;
-    skos:prefLabel "Sub-unit"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 7" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "subunit"@en ;  
+    vocab:taxonomicLevelNumber "Level 7" ;
     skos:definition "Type of subunit."@en .
 
-i14224skos:ComponentOrMaintainableItem
+vocab:ComponentOrMaintainableItem
     a skos:Concept ;
-    skos:prefLabel "Component or maintainable item"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 8" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "component or maintainable item"@en ;  
+    vocab:taxonomicLevelNumber "Level 8" ;
     skos:definition "Type of component or maintainable item."@en .
 
-i14224skos:Part
+vocab:Part
     a skos:Concept ;
-    skos:prefLabel "Part"@en ;  
-    i14224skos:taxonomicLevelNumber "Level 9" ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "part"@en ;  
+    vocab:taxonomicLevelNumber "Level 9" ;
     skos:definition "Type of part."@en .
 
-i14224skos:TaxonomicLevel6Concepts
+vocab:TaxonomicLevel6Concepts
     a skos:Collection ;
     skos:prefLabel "Taxonomic level 6 concepts"@en ;
     skos:definition "Concepts with a taxonomic level number of Level 6."@en ;
     skos:member
-        i14224skos:EquipmentUnit,
-        i14224skos:BlowerAndFanClass,
-        i14224skos:CentrifugeClass,
-        i14224skos:CombustionEngineClass,
-        i14224skos:CompressorClass,
-        i14224skos:ElectricGeneratorClass,
-        i14224skos:ElectricMotorClass,
-        i14224skos:GasTurbineClass,
-        i14224skos:LiquidExpanderClass,
-        i14224skos:MixerClass,
-        i14224skos:PumpClass,
-        i14224skos:SteamTurbineClass,
-        i14224skos:TurboexpanderClass,
-        i14224skos:ConveyorAndElevatorClass,
-        i14224skos:CraneClass,
-        i14224skos:FilterAndStrainerClass,
-        i14224skos:HeaterAndBoilerClass,
-        i14224skos:HeatExchangerClass,
-        i14224skos:LoadingArmClass,
-        i14224skos:OffshorePipelineClass,
-        i14224skos:PipingClass,
-        i14224skos:PressureVesselClass,
-        i14224skos:SiloClass,
-        i14224skos:SteamEjectorClass,
-        i14224skos:StorageTankClass,
-        i14224skos:SwivelClass,
-        i14224skos:TurretClass,
-        i14224skos:WinchClass,
-        i14224skos:FrequencyConverterClass,
-        i14224skos:PowerCableAndTerminationClass,
-        i14224skos:PowerTransformerClass,
-        i14224skos:Switchgear,
-        i14224skos:UninterruptiblePowerSupply,
-        i14224skos:ControlLogicUnitClass,
-        i14224skos:EmergencyCommunicationEquipmentClass,
-        i14224skos:EscapeAndEvacuationEquipment,
-        i14224skos:FireAndGasDetectorClass,
-        i14224skos:FireFightingEquipmentClass,
-        i14224skos:FlareIgnitionClass,
-        i14224skos:InertGasEquipmentClass,
-        i14224skos:InputDeviceClass,
-        i14224skos:LifeboatClass,
-        i14224skos:NozzleClass,
-        i14224skos:TelecommunicationsClass,
-        i14224skos:ValveClass .
+        vocab:EquipmentUnit,
+        vocab:BlowerAndFanClass,
+        vocab:CentrifugeClass,
+        vocab:CombustionEngineClass,
+        vocab:CompressorClass,
+        vocab:ElectricGeneratorClass,
+        vocab:ElectricMotorClass,
+        vocab:GasTurbineClass,
+        vocab:LiquidExpanderClass,
+        vocab:MixerClass,
+        vocab:PumpClass,
+        vocab:SteamTurbineClass,
+        vocab:TurboexpanderClass,
+        vocab:ConveyorAndElevatorClass,
+        vocab:CraneClass,
+        vocab:FilterAndStrainerClass,
+        vocab:HeaterAndBoilerClass,
+        vocab:HeatExchangerClass,
+        vocab:LoadingArmClass,
+        vocab:OffshorePipelineClass,
+        vocab:PipingClass,
+        vocab:PressureVesselClass,
+        vocab:SiloClass,
+        vocab:SteamEjectorClass,
+        vocab:StorageTankClass,
+        vocab:SwivelClass,
+        vocab:TurretClass,
+        vocab:WinchClass,
+        vocab:FrequencyConverterClass,
+        vocab:PowerCableAndTerminationClass,
+        vocab:PowerTransformerClass,
+        vocab:SwitchgearClass,
+        vocab:UninterruptiblePowerSupplyClass,
+        vocab:ControlLogicUnitClass,
+        vocab:EmergencyCommunicationEquipmentClass,
+        vocab:EscapeAndEvacuationEquipmentClass,
+        vocab:FireAndGasDetectorClass,
+        vocab:FireFightingEquipmentClass,
+        vocab:FlareIgnitionClass,
+        vocab:InertGasEquipmentClass,
+        vocab:InputDeviceClass,
+        vocab:LifeboatClass,
+        vocab:NozzleClass,
+        vocab:TelecommunicationsClass,
+        vocab:ValveClass ,
+        vocab:SubseaElectricalPowerDistributionClass ,
+        vocab:SubseaPipelineClass ,
+        vocab:PressureVesselClass ,
+        vocab:RiserClass ,
+        vocab:SubseaPumpClass ,
+        vocab:SubseaProductionControlClass ,
+        vocab:SubseaPressureVesselClass ,
+        vocab:SubseaWellHeadAndXmasTreeClass .
 
 
 #################################################################
 #    Equipment category
 #################################################################
 
-i14224skos:EquipmentCategory
+vocab:EquipmentCategory
     a skos:Collection ;
     skos:prefLabel "Equipment category"@en ;
     skos:definition "Type of equipment category."@en ;
     skos:member 
-    i14224skos:RotatingEquipment,
-    i14224skos:MechanicalEquipment,
-    i14224skos:ElectricalEquipment,
-    i14224skos:SafetyAndControlEquipment.
+        vocab:RotatingEquipment,
+        vocab:MechanicalEquipment,
+        vocab:ElectricalEquipment,
+        vocab:SafetyAndControlEquipment,
+        vocab:SubseaEquipment ;
+    skos:inScheme vocab:appendixA .
 
-### note subsea specific terms not included here.
-
-i14224skos:RotatingEquipment
+vocab:RotatingEquipment
     a skos:Concept ;
     skos:prefLabel "Rotating equipment"@en ;
+    skos:inScheme vocab:appendixA ;
     skos:definition "Category of rotating equipment."@en .
 
-i14224skos:MechanicalEquipment
+vocab:MechanicalEquipment
     a skos:Concept ;
     skos:prefLabel "Mechanical equipment"@en ;
+    skos:inScheme vocab:appendixA ;
     skos:definition "Category of mechanical equipment."@en .
 
-i14224skos:ElectricalEquipment
+vocab:ElectricalEquipment
     a skos:Concept ;
     skos:prefLabel "Electrical equipment"@en ;
+    skos:inScheme vocab:appendixA ;
     skos:definition "Category of electrical equipment."@en .
 
-i14224skos:SafetyAndControlEquipment
+vocab:SafetyAndControlEquipment
     a skos:Concept ;
     skos:prefLabel "Safety and control equipment"@en ;
+    skos:inScheme vocab:appendixA ;
     skos:definition "Category of safety and control equipment."@en .
 
-
-
+vocab:SubseaEquipment
+    a skos:Concept ;
+    skos:prefLabel "Subsea equipment"@en ;
+    skos:inScheme vocab:appendixA ;
+    skos:definition "Category of subsea equipment."@en .
 
 
 #################################################################
@@ -233,453 +292,576 @@ i14224skos:SafetyAndControlEquipment
 ### Rotating equipment category
 
 ### https://iso14224.org/skos/BlowerAndFanClass
-i14224skos:BlowerAndFanClass
+vocab:BlowerAndFanClass
     a skos:Concept ;
     skos:prefLabel "Blower and fan class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "BL"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "BL"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/CentrifugeClass
-i14224skos:CentrifugeClass
+vocab:CentrifugeClass
     a skos:Concept ;
     skos:prefLabel "Centrifuge class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CF"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CF"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 
 ### https://iso14224.org/skos/CombustionEngineClass
-i14224skos:CombustionEngineClass
+vocab:CombustionEngineClass
     a skos:Concept ;
     skos:prefLabel "Combustion engine class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/CompressorClass
-i14224skos:CompressorClass
+vocab:CompressorClass
     a skos:Concept ;
     skos:prefLabel "Compressor class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CO"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ; 
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CO"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/ElectricGeneratorClass
-i14224skos:ElectricGeneratorClass
+vocab:ElectricGeneratorClass
     a skos:Concept ;
     skos:prefLabel "Electric generator class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "EG"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "EG"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/ElectricMotorClass
-i14224skos:ElectricMotorClass
+vocab:ElectricMotorClass
     a skos:Concept ;
     skos:prefLabel "Electric motor class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "EM"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "EM"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/GasTurbineClass
-i14224skos:GasTurbineClass
+vocab:GasTurbineClass
     a skos:Concept ;
     skos:prefLabel "Gas turbine class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "GT"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "GT"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/LiquidExpanderClass
-i14224skos:LiquidExpanderClass
+vocab:LiquidExpanderClass
     a skos:Concept ;
     skos:prefLabel "Liquid expander class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "LE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "LE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/MixerClass
-i14224skos:MixerClass
+vocab:MixerClass
     a skos:Concept ;
     skos:prefLabel "Mixer class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "MI"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "MI"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/PumpClass
-i14224skos:PumpClass
+vocab:PumpClass
     a skos:Concept ;
     skos:prefLabel "Pump class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "PU"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PU"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
+
 
 ### https://iso14224.org/skos/SteamTurbineClass
-i14224skos:SteamTurbineClass
+vocab:SteamTurbineClass
     a skos:Concept ;
     skos:prefLabel "Steam turbine class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "ST"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "ST"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### https://iso14224.org/skos/TurboexpanderClass
-i14224skos:TurboexpanderClass
+vocab:TurboexpanderClass
     a skos:Concept ;
     skos:prefLabel "Turboexpander class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "TE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:RotatingEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "TE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:RotatingEquipment .
 
 ### Mechanical equipment category    
 
 ### https://iso14224.org/skos/ConveyorAndElevatorClass
-i14224skos:ConveyorAndElevatorClass
+vocab:ConveyorAndElevatorClass
     a skos:Concept ;
     skos:prefLabel "Conveyor and elevator class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CV"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CV"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/CraneClass
-i14224skos:CraneClass
+vocab:CraneClass
     a skos:Concept ;
     skos:prefLabel "Crane class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CR"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CR"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/FilterAndStrainerClass
-i14224skos:FilterAndStrainerClass
+vocab:FilterAndStrainerClass
     a skos:Concept ;
     skos:prefLabel "Filter and strainer class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "FS"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "FS"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/HeaterAndBoilerClass
-i14224skos:HeaterAndBoilerClass
+vocab:HeaterAndBoilerClass
     a skos:Concept ;
     skos:prefLabel "Heater and boiler class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "HB"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "HB"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/HeatExchangerClass
-i14224skos:HeatExchangerClass
+vocab:HeatExchangerClass
     a skos:Concept ;
     skos:prefLabel "Heat exchanger class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "HE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "HE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/LoadingArmClass
-i14224skos:LoadingArmClass
+vocab:LoadingArmClass
     a skos:Concept ;
     skos:prefLabel "Loading arm class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "LA"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "LA"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/OffshorePipelineClass
-i14224skos:OffshorePipelineClass
+vocab:OffshorePipelineClass
     a skos:Concept ;
     skos:prefLabel "Offshore pipeline class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "PL"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PL"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/PipingClass
-i14224skos:PipingClass
+vocab:PipingClass
     a skos:Concept ;
     skos:prefLabel "Piping class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "PI"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PI"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/PressureVesselClass
-i14224skos:PressureVesselClass
+vocab:PressureVesselClass
     a skos:Concept ;
     skos:prefLabel "Pressure vessel class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "VE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "VE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/SiloClass
-i14224skos:SiloClass
+vocab:SiloClass
     a skos:Concept ;
     skos:prefLabel "Silo class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "SI"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SI"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/SteamEjectorClass
-i14224skos:SteamEjectorClass
+vocab:SteamEjectorClass
     a skos:Concept ;
     skos:prefLabel "Steam ejector class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "SE"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SE"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/StorageTankClass
-i14224skos:StorageTankClass
+vocab:StorageTankClass
     a skos:Concept ;
     skos:prefLabel "Storage tank class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "TA"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "TA"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/SwivelClass
-i14224skos:SwivelClass
+vocab:SwivelClass
     a skos:Concept ;
     skos:prefLabel "Swivel class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "SW"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SW"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/TurretClass
-i14224skos:TurretClass
+vocab:TurretClass
     a skos:Concept ;
     skos:prefLabel "Turret class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "TU"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "TU"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### https://iso14224.org/skos/WinchClass
-i14224skos:WinchClass
+vocab:WinchClass
     a skos:Concept ;
     skos:prefLabel "Winch class"@en ;
-    skos:broader i14224skos:EquipmentClass ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "WI"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:MechanicalEquipment .
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "WI"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:MechanicalEquipment .
 
 ### Electrical equipment category    
 
 ### https://iso14224.org/skos/FrequencyConverterClass
-i14224skos:FrequencyConverterClass
+vocab:FrequencyConverterClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Frequency converter class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "FC"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "FC"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:ElectricalEquipment .
 
 ### https://iso14224.org/skos/PowerCableAndTerminationClass
-i14224skos:PowerCableAndTerminationClass
+vocab:PowerCableAndTerminationClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Power cable and termination class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "PC"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PC"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:ElectricalEquipment .
 
 ### https://iso14224.org/skos/PowerTransformerClass
-i14224skos:PowerTransformerClass
+vocab:PowerTransformerClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Power transformer class"@en ;    
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "PT"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PT"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:ElectricalEquipment .
 
 ### https://iso14224.org/skos/SwitchgearClass
-i14224skos:SwitchgearClass
+vocab:SwitchgearClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Switchgear class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "SG"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SG"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:ElectricalEquipment .
 
 ### https://iso14224.org/skos/UninterruptiblePowerSupplyClass
-i14224skos:UninterruptiblePowerSupply
+vocab:UninterruptiblePowerSupplyClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Uninterruptible power supply class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "UP"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:ElectricalEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "UP"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:ElectricalEquipment .
 
 ### Safety and control equipment category    
 
 ### https://iso14224.org/skos/ControlLogicUnitClass
-i14224skos:ControlLogicUnitClass
+vocab:ControlLogicUnitClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Control logic unit class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "CL"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CL"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/EmergencyCommunicationEquipmentClass
-i14224skos:EmergencyCommunicationEquipmentClass
+vocab:EmergencyCommunicationEquipmentClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Emergency communication equipment class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "EC"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "EC"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/EscapeAndEvacuationEquipmentClass
-i14224skos:EscapeAndEvacuationEquipmentClass
+vocab:EscapeAndEvacuationEquipmentClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Escape and evacuation equipment class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "ER"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "ER"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/FireAndGasDetectorClass
-i14224skos:FireAndGasDetectorClass
+vocab:FireAndGasDetectorClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Fire and gas detector class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "FG"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "FG"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/FireFightingEquipmentClass
-i14224skos:FireFightingEquipmentClass
+vocab:FireFightingEquipmentClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Fire fighting equipment class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "FF"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "FF"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/FlareIgnitionClass
-i14224skos:FlareIgnitionClass
+vocab:FlareIgnitionClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Flare ignition class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "FI"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "FI"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/InertGasEquipmentClass
-i14224skos:InertGasEquipmentClass
+vocab:InertGasEquipmentClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ; 
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Inert gas equipment class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "IG"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "IG"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/InputDeviceClass
-i14224skos:InputDeviceClass
+vocab:InputDeviceClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Input device class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "IP"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "IP"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/LifeboatClass
-i14224skos:LifeboatClass
+vocab:LifeboatClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Lifeboat class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "LB"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "LB"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/NozzleClass
-i14224skos:NozzleClass
+vocab:NozzleClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Nozzle class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "NO"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "NO"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/TelecommunicationsClass
-i14224skos:TelecommunicationsClass
+vocab:TelecommunicationsClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Telecommunications class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "TC"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "TC"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 ### https://iso14224.org/skos/ValveClass
-i14224skos:ValveClass
+vocab:ValveClass
     a skos:Concept ;
-    skos:broader i14224skos:EquipmentClass ;
+    skos:inScheme vocab:appendixA ;
+    skos:broader vocab:EquipmentClass ;
     skos:prefLabel "Valve class"@en ;
-    i14224skos:taxonomicLevelNumber "Level 6" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:EquipmentUnit ;
-    skos:notation "VA"^^i14224skos:14224EqCodeLevel6 ;
-    i14224skos:hasEquipmentCategory i14224skos:SafetyAndControlEquipment .
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "VA"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SafetyAndControlEquipment .
 
 
+### Subsea equipment category      
+
+### https://iso14224.org/skos/RiserClass
+vocab:RiserClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Riser class"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "PR"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment . 
+
+### https://iso14224.org/skos/SubseaProductionControlClass
+vocab:SubseaProductionControlClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea production control class"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "CS"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .   
+
+### https://iso14224.org/skos/SubseaWellHeadAndXmasTreeClass
+vocab:SubseaWellHeadAndXmasTreeClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea well head and Xmas tree class"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "XT"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .    
+
+### https://iso14224.org/skos/SubseaPumpClass
+vocab:SubseaPumpClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pump class"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SP"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .
+
+### https://iso14224.org/skos/SubseaElectricalPowerDistributionClass
+vocab:SubseaElectricalPowerDistributionClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea electrical power distribution"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "EP"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .    
+
+### https://iso14224.org/skos/SubseaPressureVesselClass
+vocab:SubseaPressureVesselClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SV"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .    
+
+### https://iso14224.org/skos/SubseaPipelineClass
+vocab:SubseaPipelineClass
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pipeline"@en ;
+    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicLevelNumber "Level 6" ;
+    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
+    skos:notation "SL"^^vocab:14224EqCodeLevel6 ;
+    vocab:hasEquipmentCategory vocab:SubseaEquipment .      
 
 #################################################################
 #    Equipment types - Level 7
@@ -687,1457 +869,1884 @@ i14224skos:ValveClass
 
 
 ### https://iso14224.org/skos/DieselEngine
-i14224skos:DieselEngine
+vocab:DieselEngine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Diesel engine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CombustionEngineClass ;
-    skos:notation "DE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CombustionEngineClass ;
+    skos:notation "DE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OttoGasEngine
-i14224skos:OttoGasEngine
+vocab:OttoGasEngine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Otto gas engine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CombustionEngineClass ;
-    skos:notation "GE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CombustionEngineClass ;
+    skos:notation "GE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CentrifugalCompressor
-i14224skos:CentrifugalCompressor
+vocab:CentrifugalCompressor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Centrifugal compressor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CompressorClass ;
-    skos:notation "CE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CompressorClass ;
+    skos:notation "CE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ReciprocatingCompressor
-i14224skos:ReciprocatingCompressor
+vocab:ReciprocatingCompressor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Reciprocating compressor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CompressorClass ;
-    skos:notation "RE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CompressorClass ;
+    skos:notation "RE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ScrewCompressor
-i14224skos:ScrewCompressor
+vocab:ScrewCompressor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Screw compressor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CompressorClass ;
-    skos:notation "SC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CompressorClass ;
+    skos:notation "SC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AxialCompressor
-i14224skos:AxialCompressor
+vocab:AxialCompressor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Axial compressor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CompressorClass ;
-    skos:notation "AX"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CompressorClass ;
+    skos:notation "AX"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/GasTurbineDrivenElectricGenerator
-i14224skos:GasTurbineDrivenElectricGenerator
+vocab:GasTurbineDrivenElectricGenerator
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Gas turbine driven electric generator"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricGeneratorClass ;
-    skos:notation "TD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricGeneratorClass ;
+    skos:notation "TD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SteamTurbineDrivenElectricGenerator
-i14224skos:SteamTurbineDrivenElectricGenerator
+vocab:SteamTurbineDrivenElectricGenerator
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Steam turbine driven electric generator"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricGeneratorClass ;
-    skos:notation "SD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricGeneratorClass ;
+    skos:notation "SD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/TurboexpanderDrivenElectricGenerator
-i14224skos:TurboexpanderDrivenElectricGenerator
+vocab:TurboexpanderDrivenElectricGenerator
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Turboexpander driven electric generator"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricGeneratorClass ;
-    skos:notation "TE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricGeneratorClass ;
+    skos:notation "TE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/EngineDrivenElectricGenerator
-i14224skos:EngineDrivenElectricGenerator
+vocab:EngineDrivenElectricGenerator
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Engine driven electric generator"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricGeneratorClass ;
-    skos:notation "MD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricGeneratorClass ;
+    skos:notation "MD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AlternatingCurrentElectricMotor
-i14224skos:AlternatingCurrentElectricMotor
+vocab:AlternatingCurrentElectricMotor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Alternating current electric motor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricMotorClass ;
-    skos:notation "AC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricMotorClass ;
+    skos:notation "AC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DirectCurrentElectricMotor
-i14224skos:DirectCurrentElectricMotor
+vocab:DirectCurrentElectricMotor
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Direct current electric motor"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ElectricMotorClass ;
-    skos:notation "DC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ElectricMotorClass ;
+    skos:notation "DC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/IndustrialGasTurbine
-i14224skos:IndustrialGasTurbine
+vocab:IndustrialGasTurbine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Industrial gas turbine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:GasTurbineClass ;
-    skos:notation "IN"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:GasTurbineClass ;
+    skos:notation "IN"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AeroDerivativeGasTurbine
-i14224skos:AeroDerivativeGasTurbine
+vocab:AeroDerivativeGasTurbine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Aero derivative gas turbine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:GasTurbineClass ;
-    skos:notation "AD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:GasTurbineClass ;
+    skos:notation "AD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HeavyDutyGasTurbine
-i14224skos:HeavyDutyGasTurbine
+vocab:HeavyDutyGasTurbine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Heavy duty gas turbine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:GasTurbineClass ;
-    skos:notation "HD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:GasTurbineClass ;
+    skos:notation "HD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CentrifugalPump
-i14224skos:CentrifugalPump
+vocab:CentrifugalPump
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Centrifugal pump"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PumpClass ;
-    skos:notation "CE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PumpClass ;
+    skos:notation "CE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ReciprocatingPump
-i14224skos:ReciprocatingPump
+vocab:ReciprocatingPump
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Reciprocating pump"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PumpClass ;
-    skos:notation "RE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PumpClass ;
+    skos:notation "RE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/RotaryPump
-i14224skos:RotaryPump
+vocab:RotaryPump
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Rotary pump"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PumpClass ;
-    skos:notation "RO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PumpClass ;
+    skos:notation "RO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/MultiStageSteamTurbine
-i14224skos:MultiStageSteamTurbine
+vocab:MultiStageSteamTurbine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Multi stage steam turbine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SteamTurbineClass ;
-    skos:notation "MS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SteamTurbineClass ;
+    skos:notation "MS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SingleStageSteamTurbine
-i14224skos:SingleStageSteamTurbine
+vocab:SingleStageSteamTurbine
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Single stage steam turbine"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SteamTurbineClass ;
-    skos:notation "SS"^^i14224skos:14224EqCodeLevel7    .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SteamTurbineClass ;
+    skos:notation "SS"^^vocab:14224EqCodeLevel7    .
 
 ### https://iso14224.org/skos/CentrifugalTurboexpander
-i14224skos:CentrifugalTurboexpander
+vocab:CentrifugalTurboexpander
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Centrifugal turboexpander"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:TurboexpanderClass ;
-    skos:notation "CE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:TurboexpanderClass ;
+    skos:notation "CE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AxialTurboexpander
-i14224skos:AxialTurboexpander
+vocab:AxialTurboexpander
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Axial turboexpander"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:TurboexpanderClass ;
-    skos:notation "AX"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:TurboexpanderClass ;
+    skos:notation "AX"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ElectroHydraulicOperatedCrane
-i14224skos:ElectroHydraulicOperatedCrane
+vocab:ElectroHydraulicOperatedCrane
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Electro hydraulic operated crane"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CraneClass ;
-    skos:notation "HO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CraneClass ;
+    skos:notation "HO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DieselHydraulicOperatedCrane
-i14224skos:DieselHydraulicOperatedCrane
+vocab:DieselHydraulicOperatedCrane
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Diesel hydraulic operated crane"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:CraneClass ;
-    skos:notation "DO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:CraneClass ;
+    skos:notation "DO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ShellAndTubeHeatExchanger
-i14224skos:ShellAndTubeHeatExchanger
+vocab:ShellAndTubeHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Shell and tube heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "ST"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "ST"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PlateHeatExchanger
-i14224skos:PlateHeatExchanger
+vocab:PlateHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Plate heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "P"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "P"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PlateFinHeatExchanger
-i14224skos:PlateFinHeatExchanger
+vocab:PlateFinHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Plate fin heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "PF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "PF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DoublePipeHeatExchanger
-i14224skos:DoublePipeHeatExchanger
+vocab:DoublePipeHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Double pipe heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "DP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "DP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/BayonetHeatExchanger
-i14224skos:BayonetHeatExchanger
+vocab:BayonetHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Bayonet heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "BY"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "BY"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PrintedCircuitHeatExchanger
-i14224skos:PrintedCircuitHeatExchanger
+vocab:PrintedCircuitHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Printed circuit heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "PC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "PC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AirCooledHeatExchanger
-i14224skos:AirCooledHeatExchanger
+vocab:AirCooledHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Air cooled heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "AC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "AC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SpiralHeatExchanger
-i14224skos:SpiralHeatExchanger
+vocab:SpiralHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Spiral heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "S"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "S"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SpiralWoundHeatExchanger
-i14224skos:SpiralWoundHeatExchanger
+vocab:SpiralWoundHeatExchanger
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Spiral wound heat exchanger"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeatExchangerClass ;
-    skos:notation "SW"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeatExchangerClass ;
+    skos:notation "SW"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DirectFiredHeater
-i14224skos:DirectFiredHeater
+vocab:DirectFiredHeater
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Direct fired heater"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "DF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "DF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ElectricHeater
-i14224skos:ElectricHeater
+vocab:ElectricHeater
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Electric heater"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "EH"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "EH"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/IndirectHGFiredHeater
-i14224skos:IndirectHGFiredHeater
+vocab:IndirectHGFiredHeater
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Indirect h g fired heater"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "IF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "IF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HeaterTreater
-i14224skos:HeaterTreater
+vocab:HeaterTreater
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Heater treater"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "HT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "HT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/NonHGFiredBoiler
-i14224skos:NonHGFiredBoiler
+vocab:NonHGFiredBoiler
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Non h g fired boiler"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "NF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "NF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ElectricBoiler
-i14224skos:ElectricBoiler
+vocab:ElectricBoiler
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Electric boiler"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "EB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "EB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HCFiredBoiler
-i14224skos:HCFiredBoiler
+vocab:HCFiredBoiler
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "HC fired boiler"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:HeaterAndBoilerClass ;
-    skos:notation "FB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:HeaterAndBoilerClass ;
+    skos:notation "FB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/StripperPressureVessel
-i14224skos:StripperPressureVessel
+vocab:StripperPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Stripper vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SeparatorPressureVessel
-i14224skos:SeparatorPressureVessel
+vocab:SeparatorPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Separator pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CoalescerPressureVessel
-i14224skos:CoalescerPressureVessel
+vocab:CoalescerPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Coalescer pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "CA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "CA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FlashDrumPressureVessel
-i14224skos:FlashDrumPressureVessel
+vocab:FlashDrumPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Flash drum pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "FD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "FD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ScrubberPressureVessel
-i14224skos:ScrubberPressureVessel
+vocab:ScrubberPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Scrubber vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SB"^^i14224skos:14224EqCodeLevel7  .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SB"^^vocab:14224EqCodeLevel7  .
 
 ### https://iso14224.org/skos/ContactorPressureVessel
-i14224skos:ContactorPressureVessel
+vocab:ContactorPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Contactor vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "CO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "CO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SurgeDrumPressureVessel
-i14224skos:SurgeDrumPressureVessel
+vocab:SurgeDrumPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Surge drum pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CyclonePressureVessel
-i14224skos:CyclonePressureVessel
+vocab:CyclonePressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Cyclone pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "CY"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "CY"^^vocab:14224EqCodeLevel7 .
 
 
 ### https://iso14224.org/skos/HydrocyclonePressureVessel
-i14224skos:HydrocyclonePressureVessel
+vocab:HydrocyclonePressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Hydrocyclone pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "HY"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "HY"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SlugCatcherPressureVessel
-i14224skos:SlugCatcherPressureVessel
+vocab:SlugCatcherPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Slug catcher pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AdsorberVPressureVessel
-i14224skos:AdsorberPressureVessel
+vocab:AdsorberPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Adsorber pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "AD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "AD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DryerPressureVessel
-i14224skos:DryerPressureVessel
+vocab:DryerPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Dryer pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "DR"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "DR"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PigTrapPressureVessel
-i14224skos:PigTrapPressureVessel
+vocab:PigTrapPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Pig trap pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "PT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "PT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DistillationColumnPressureVessel
-i14224skos:DistillationColumnPressureVessel
+vocab:DistillationColumnPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Distillation column vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "DC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "DC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SaturatorPressureVessel
-i14224skos:SaturatorPressureVessel
+vocab:SaturatorPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Saturator pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "SA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "SA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ReactorPressureVessel
-i14224skos:ReactorPressureVessel
+vocab:ReactorPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Reactor pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "RE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "RE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DeAeratorPressureVessel
-i14224skos:DeAeratorPressureVessel
+vocab:DeAeratorPressureVessel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "De-aerator pressure vessel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PressureVesselClass ;
-    skos:notation "DA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PressureVesselClass ;
+    skos:notation "DA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CarbonSteelPiping
-i14224skos:CarbonSteelPiping
+vocab:CarbonSteelPiping
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Carbon steel piping"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PipingClass ;
-    skos:notation "CA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PipingClass ;
+    skos:notation "CA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/StainlessSteelPiping
-i14224skos:StainlessSteelPiping
+vocab:StainlessSteelPiping
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Stainless steel piping"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PipingClass ;
-    skos:notation "ST"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PipingClass ;
+    skos:notation "ST"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HighStrengthLowAlloySteelPiping
-i14224skos:HighStrengthLowAlloySteelPiping
+vocab:HighStrengthLowAlloySteelPiping
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "High strength low alloy steel piping"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PipingClass ;
-    skos:notation "LO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PipingClass ;
+    skos:notation "LO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/TitaniumPiping
-i14224skos:TitaniumPiping
+vocab:TitaniumPiping
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Titanium piping"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PipingClass ;
-    skos:notation "TI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PipingClass ;
+    skos:notation "TI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PolymerIncludingFibreReinforcedPiping
-i14224skos:PolymerIncludingFibreReinforcedPiping
+vocab:PolymerIncludingFibreReinforcedPiping
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Polymer including fibre reinforced piping"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PipingClass ;
-    skos:notation "PO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PipingClass ;
+    skos:notation "PO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ElectricWinch
-i14224skos:ElectricWinch
+vocab:ElectricWinch
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Electric winch"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:WinchClass ;
-    skos:notation "EW"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:WinchClass ;
+    skos:notation "EW"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HydraulicWinch
-i14224skos:HydraulicWinch
+vocab:HydraulicWinch
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Hydraulic winch"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:WinchClass ;
-    skos:notation "HW"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:WinchClass ;
+    skos:notation "HW"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DisconnectableTurret
-i14224skos:DisconnectableTurret
+vocab:DisconnectableTurret
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Disconnectable turret"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:TurretClass ;
-    skos:notation "DT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:TurretClass ;
+    skos:notation "DT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PermanentTurret
-i14224skos:PermanentTurret
+vocab:PermanentTurret
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Permanent turret"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:TurretClass ;
-    skos:notation "PT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:TurretClass ;
+    skos:notation "PT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AxialSwivel
-i14224skos:AxialSwivel
+vocab:AxialSwivel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Axial swivel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwivelClass ;
-    skos:notation "AX"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwivelClass ;
+    skos:notation "AX"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ToroidalSwivel
-i14224skos:ToroidalSwivel
+vocab:ToroidalSwivel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Toroidal swivel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwivelClass ;
-    skos:notation "TO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwivelClass ;
+    skos:notation "TO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ElectricSignalSwivel
-i14224skos:ElectricSignalSwivel
+vocab:ElectricSignalSwivel
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Electric signal swivel"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwivelClass ;
-    skos:notation "ES"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwivelClass ;
+    skos:notation "ES"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FixedRoofStorageTank
-i14224skos:FixedRoofStorageTank
+vocab:FixedRoofStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Fixed roof storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "FR"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "FR"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/LiftingRoofStorageTank
-i14224skos:LiftingRoofStorageTank
+vocab:LiftingRoofStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Lifting roof storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "LR"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "LR"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DiaphragmStorageTank
-i14224skos:DiaphragmStorageTank
+vocab:DiaphragmStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Diaphragm storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "DP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "DP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ExternalFloatingRoofStorageTank
-i14224skos:ExternalFloatingRoofStorageTank
+vocab:ExternalFloatingRoofStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "External floating roof storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "EF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "EF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/RooflessStorageTank
-i14224skos:RooflessStorageTank
+vocab:RooflessStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Roofless storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "RL"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "RL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FixedRoofWithInternalFloatingRoofStorageTank
-i14224skos:FixedRoofWithInternalFloatingRoofStorageTank
+vocab:FixedRoofWithInternalFloatingRoofStorageTank
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Fixed roof with internal floating roof storage tank"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:StorageTankClass ;
-    skos:notation "IF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:StorageTankClass ;
+    skos:notation "IF"^^vocab:14224EqCodeLevel7 .
 
 ### Level 7 electrical equipment
 
 ### https://iso14224.org/skos/DualUPSWithStandbyBypass
-i14224skos:DualUPSWithStandbyBypass
+vocab:DualUPSWithStandbyBypass
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Dual UPS with standby bypass"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:UninterruptiblePowerSupplyClass ;
-    skos:notation "UB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:UninterruptiblePowerSupplyClass ;
+    skos:notation "UB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DualUPSWithoutBypass
-i14224skos:DualUPSWithoutBypass
+vocab:DualUPSWithoutBypass
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Dual UPS without bypass"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:UninterruptiblePowerSupplyClass ;
-    skos:notation "UD"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:UninterruptiblePowerSupplyClass ;
+    skos:notation "UD"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SingleUPSWithBypass
-i14224skos:SingleUPSWithBypass
+vocab:SingleUPSWithBypass
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Single UPS with bypass"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:UninterruptiblePowerSupplyClass ;
-    skos:notation "US"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:UninterruptiblePowerSupplyClass ;
+    skos:notation "US"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SingleUPSWithoutBypass
-i14224skos:SingleUPSWithoutBypass
+vocab:SingleUPSWithoutBypass
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Single UPS without bypass"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:UninterruptiblePowerSupplyClass ;
-    skos:notation "UT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:UninterruptiblePowerSupplyClass ;
+    skos:notation "UT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OilImmersedPowerTransformer
-i14224skos:OilImmersedPowerTransformer
+vocab:OilImmersedPowerTransformer
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Oil immersed power transformer"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PowerTransformerClass ;
-    skos:notation "OT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PowerTransformerClass ;
+    skos:notation "OT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DryPowerTransformer
-i14224skos:DryPowerTransformer
+vocab:DryPowerTransformer
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Dry power transformer"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:PowerTransformerClass ;
-    skos:notation "DT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:PowerTransformerClass ;
+    skos:notation "DT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/LowVoltageSwitchgear
-i14224skos:LowVoltageSwitchgear
+vocab:LowVoltageSwitchgear
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Low voltage switchgear"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwitchgearClass ;
-    skos:notation "LV"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwitchgearClass ;
+    skos:notation "LV"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OilAndVacuumInsulatedSwitchgear
-i14224skos:OilAndVacuumInsulatedSwitchgear
+vocab:OilAndVacuumInsulatedSwitchgear
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Oil and vacuum insulated switchgear"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwitchgearClass ;
-    skos:notation "OV"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwitchgearClass ;
+    skos:notation "OV"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HighVoltageAirInsulatedSwitchgear
-i14224skos:HighVoltageAirInsulatedSwitchgear
+vocab:HighVoltageAirInsulatedSwitchgear
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "High voltage air insulated switchgear"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwitchgearClass ;
-    skos:notation "HA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwitchgearClass ;
+    skos:notation "HA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HighVoltageGasInsulatedSwitchgear
-i14224skos:HighVoltageGasInsulatedSwitchgear
+vocab:HighVoltageGasInsulatedSwitchgear
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "High voltage gas insulated switchgear"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:SwitchgearClass ;
-    skos:notation "HG"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SwitchgearClass ;
+    skos:notation "HG"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/LowVoltageFrequencyConverter
-i14224skos:LowVoltageFrequencyConverter
+vocab:LowVoltageFrequencyConverter
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Low voltage frequency converter"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FrequencyConverterClass ;
-    skos:notation "LV"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:FrequencyConverterClass ;
+    skos:notation "LV"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HighVoltageFrequencyConverter
-i14224skos:HighVoltageFrequencyConverter
+vocab:HighVoltageFrequencyConverter
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "High voltage frequency converter"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FrequencyConverterClass ;
-    skos:notation "HV"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:FrequencyConverterClass ;
+    skos:notation "HV"^^vocab:14224EqCodeLevel7 .
 
 
 ### Level 7 - Safety and fire protection equipment    
 
 ### https://iso14224.org/skos/SmokeCombustionFireDetector
-i14224skos:SmokeCombustionFireDetector
+vocab:SmokeCombustionFireDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Smoke combustion fire detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "BS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    vocab:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:FireDetectorClass ;
+    skos:notation "BS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HeatFireDetector
-i14224skos:HeatFireDetector
+vocab:HeatFireDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Heat fire detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "BH"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:FireDetectorClass ;
+    skos:notation "BH"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FlameFireDetector
-i14224skos:FlameFireDetector
+vocab:FlameFireDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Flame fire detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "BF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:FireDetectorClass ;
+    skos:notation "BF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ManualPushbuttonFireDetector
-i14224skos:ManualPushbuttonFireDetector
+vocab:ManualPushbuttonFireDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Manual pushbutton fire detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "BM"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:FireDetectorClass ;
+    skos:notation "BM"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OtherFireDetector
-i14224skos:OtherFireDetector
+vocab:OtherFireDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Other fire detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "BA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:FireDetectorClass ;
+    skos:notation "BA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/HydrocarbonGasDetector
-i14224skos:HydrocarbonGasDetector
+vocab:HydrocarbonGasDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Hydrocarbon gas detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "AB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:GasDetectorClass ;
+    skos:notation "AB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ToxicGasDetector
-i14224skos:ToxicGasDetector
+vocab:ToxicGasDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Toxic gas detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "AS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:GasDetectorClass ;
+    skos:notation "AS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OtherGasDetector
-i14224skos:OtherGasDetector
+vocab:OtherGasDetector
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Other gas detector"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:FireAndGasDetectorClass ;
-    skos:notation "AO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:hasSourceBroaderConcept vocab:FireAndGasDetectorClass ;
+    skos:broader vocab:GasDetectorClass ;
+    skos:notation "AO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PressureInputDevice
-i14224skos:PressureInputDevice
+vocab:PressureInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Pressure input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "PS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "PS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/LevelInputDevice
-i14224skos:LevelInputDevice
+vocab:LevelInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Level input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "LS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "LS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/TemperatureInputDevice
-i14224skos:TemperatureInputDevice
+vocab:TemperatureInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Temperature input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "TS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "TS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FlowInputDevice
-i14224skos:FlowInputDevice
+vocab:FlowInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Flow input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "FS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "FS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SpeedInputDevice
-i14224skos:SpeedInputDevice
+vocab:SpeedInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Speed input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "SP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "SP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/VibrationInputDevice
-i14224skos:VibrationInputDevice
+vocab:VibrationInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Vibration input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "VI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "VI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DisplacementInputDevice
-i14224skos:DisplacementInputDevice
+vocab:DisplacementInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Displacement input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "DI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "DI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AnalyserInputDevice
-i14224skos:AnalyserInputDevice
+vocab:AnalyserInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Analyser input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "AN"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "AN"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/WeightInputDevice
-i14224skos:WeightInputDevice
+vocab:WeightInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ; 
     skos:prefLabel "Weight input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "WE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "WE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CorrosionInputDevice
-i14224skos:CorrosionInputDevice
+vocab:CorrosionInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Corrosion input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "CO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "CO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/LimitSwitchInputDevice
-i14224skos:LimitSwitchInputDevice
+vocab:LimitSwitchInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Limit switch input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "LP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "LP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OnOffPushbuttonInputDevice
-i14224skos:OnOffPushbuttonInputDevice
+vocab:OnOffPushbuttonInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "On off pushbutton input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "PB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "PB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OtherInputDevice
-i14224skos:OtherInputDevice
+vocab:OtherInputDevice
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Other input device"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:InputDeviceClass ;
-    skos:notation "OT"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:InputDeviceClass ;
+    skos:notation "OT"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ProgrammableLogicController
-i14224skos:ProgrammableLogicController
+vocab:ProgrammableLogicController
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Programmable logic controller"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "LC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "LC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ComputerControlUnit
-i14224skos:ComputerControlUnit
+vocab:ComputerControlUnit
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Computer control unit"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "PC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "PC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DistributedControlUnit
-i14224skos:DistributedControlUnit
+vocab:DistributedControlUnit
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Distributed control unit"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "DC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "DC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/RelayControlUnit
-i14224skos:RelayControlUnit
+vocab:RelayControlUnit
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Relay control unit"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "RL"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "RL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SolidStateControlUnit
-i14224skos:SolidStateControlUnit
+vocab:SolidStateControlUnit
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Solid state control unit"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "SS"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "SS"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SingleLoopController
-i14224skos:SingleLoopController
+vocab:SingleLoopController
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Single loop controller"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "SL"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "SL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ProgrammableAutomationController
-i14224skos:ProgrammableAutomationController
+vocab:ProgrammableAutomationController
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Programmable automation controller"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ControlLogicUnitClass ;
-    skos:notation "PA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ControlLogicUnitClass ;
+    skos:notation "PA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/BallValve
-i14224skos:BallValve
+vocab:BallValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Ball valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "BA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "BA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/GateValve
-i14224skos:GateValve
+vocab:GateValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Gate valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "GA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "GA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/GlobeValve
-i14224skos:GlobeValve
+vocab:GlobeValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Globe valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "GL"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "GL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ButterflyValve
-i14224skos:ButterflyValve
+vocab:ButterflyValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Butterfly valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "BP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "BP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PlugValve
-i14224skos:PlugValve
+vocab:PlugValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Plug valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "PG"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "PG"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/NeedleValve
-i14224skos:NeedleValve
+vocab:NeedleValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Needle valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "NE"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "NE"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/CheckValve
-i14224skos:CheckValve
+vocab:CheckValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ; 
     skos:prefLabel "Check valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "CH"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "CH"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DiaphragmValve
-i14224skos:DiaphragmValve
+vocab:DiaphragmValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Diaphragm valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "DI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "DI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/FlapperValve
-i14224skos:FlapperValve
+vocab:FlapperValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Flapper valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "FL"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "FL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/MultipleOrificeValve
-i14224skos:MultipleOrificeValve
+vocab:MultipleOrificeValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Multiple orifice valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "MO"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "MO"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ThreeWayValve
-i14224skos:ThreeWayValve
+vocab:ThreeWayValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Three way valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "WA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "WA"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PSVConventionalValve
-i14224skos:PSVConventionalValve
+vocab:PSVConventionalValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "P s v conventional valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "SC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "SC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PSVConventionalWithBellowValve
-i14224skos:PSVConventionalWithBellowValve
+vocab:PSVConventionalWithBellowValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "P s v conventional with bellow valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "SB"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "SB"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PSVPilotOperatedValve
-i14224skos:PSVPilotOperatedValve
+vocab:PSVPilotOperatedValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "P s v pilot operated valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "SP"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "SP"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PSVVacuumReliefValve
-i14224skos:PSVVacuumReliefValve
+vocab:PSVVacuumReliefValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "P s v vacuum relief valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "SV"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "SV"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PlugAndCageValve
-i14224skos:PlugAndCageValve
+vocab:PlugAndCageValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Plug and cage valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "PC"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "PC"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/ExternalSleeveValve
-i14224skos:ExternalSleeveValve
+vocab:ExternalSleeveValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "External sleeve valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "ES"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "ES"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DiscValve
-i14224skos:DiscValve
+vocab:DiscValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Disc valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "DI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "DI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/AxialFlowValve
-i14224skos:AxialFlowValve
+vocab:AxialFlowValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Axial flow valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "AF"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "AF"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/PinchValve
-i14224skos:PinchValve
+vocab:PinchValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Pinch valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "PI"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "PI"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/OtherValve
-i14224skos:OtherValve
+vocab:OtherValve
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Other valve"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:ValveClass ;
-    skos:notation "OH"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:ValveClass ;
+    skos:notation "OH"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/DelugeNozzle
-i14224skos:DelugeNozzle
+vocab:DelugeNozzle
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Deluge nozzle"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:NozzleClass ;
-    skos:notation "DN"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:NozzleClass ;
+    skos:notation "DN"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SprinklerNozzle
-i14224skos:SprinklerNozzle
+vocab:SprinklerNozzle
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Sprinkler nozzle"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:NozzleClass ;
-    skos:notation "SR"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:NozzleClass ;
+    skos:notation "SR"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/WaterMistNozzle
-i14224skos:WaterMistNozzle
+vocab:WaterMistNozzle
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Water mist nozzle"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:NozzleClass ;
-    skos:notation "WM"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:NozzleClass ;
+    skos:notation "WM"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/GaseousNozzle
-i14224skos:GaseousNozzle
+vocab:GaseousNozzle
     a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
     skos:prefLabel "Gaseous nozzle"@en ;
-    i14224skos:mapsToTerm i14224skos:EquipmentType ;
-    i14224skos:taxonomicLevelNumber "Level 7" ;
-    i14224skos:taxonomicClassificationLevel i14224skos:SubUnit ;
-    skos:broader i14224skos:NozzleClass ;
-    skos:notation "GA"^^i14224skos:14224EqCodeLevel7 .
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:NozzleClass ;
+    skos:notation "GA"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaDirectHydraulicControl
+vocab:SubseaDirectHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ; 
+    skos:prefLabel "Subsea direct hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "DH"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaDirectElectroHydraulicControl
+vocab:SubseaDirectElectroHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea direct electro-hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "EH"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaMultiplexedElectroHydraulicControl
+vocab:SubseaMultiplexedElectroHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea multiplexed electro-hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "MX"^^vocab:14224EqCodeLevel7 .  
+
+### https://iso14224.org/skos/SubseaDiscretePilotHydraulicControl
+vocab:SubseaDiscretePilotHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea discrete pilot hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "PH"^^vocab:14224EqCodeLevel7 .      
+
+### https://iso14224.org/skos/SubseaSequentialPilotedHydraulicControl
+vocab:SubseaSequentialPilotedHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea sequential piloted hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "SH"^^vocab:14224EqCodeLevel7 .       
+
+### https://iso14224.org/skos/SubseaTelemetricHydraulicControl
+vocab:SubseaTelemetricHydraulicControl
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea telemetric hydraulic control"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaProductionControlClass ;
+    skos:notation "TH"^^vocab:14224EqCodeLevel7 .  
+
+### https://iso14224.org/skos/SubseaWellHeadAndXmasTreeVertical
+vocab:SubseaWellHeadAndXmasTreeVertical
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea well head and Xmas tree vertical"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaWellHeadAndXmasTreeClass ;
+    skos:notation "VX"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaWellHeadAndXmasTreeHorizontal
+vocab:SubseaWellHeadAndXmasTreeHorizontal
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea well head and Xmas tree horizontal"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaWellHeadAndXmasTreeClass ;
+    skos:notation "HX"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/RiserRigid
+vocab:RiserRigid
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Riser rigid"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:RiserClass ;
+    skos:notation "RI"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/RiserFlexible
+vocab:RiserFlexible
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Riser flexible"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:RiserClass ;
+    skos:notation "FL"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaPumpCentrifugal
+vocab:SubseaPumpCentrifugal
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pump centrifugal"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPumpClass ;
+    skos:notation "CE"^^vocab:14224EqCodeLevel7 .
 
 
-i14224skos:14224EqCodeLevel6
+### https://iso14224.org/skos/SubseaPumpReciprocating
+vocab:SubseaPumpReciprocating
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pump reciprocating"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPumpClass ;
+    skos:notation "RE"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaPumpRotary
+vocab:SubseaPumpRotary
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pump rotary"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPumpClass ;
+    skos:notation "RO"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaElectricPowerDistributionSingleConsumerWithoutStepDown
+vocab:SubseaElectricPowerDistributionSingleConsumerWithoutStepDown
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea electric power distribution single consumer without step down"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaElectricalPowerDistributionClass ;
+    skos:notation "SU"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaElectricPowerDistributionSingleConsumerWithStepDown
+vocab:SubseaElectricPowerDistributionSingleConsumerWithStepDown
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea electric power distribution single consumer with step down"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaElectricalPowerDistributionClass ;
+    skos:notation "SD"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaElectricPowerDistributionMultipleConsumer
+vocab:SubseaElectricPowerDistributionMultipleConsumer
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;  
+    skos:prefLabel "Subsea electric power distribution multiple consumer"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaElectricalPowerDistributionClass ;
+    skos:notation "MC"^^vocab:14224EqCodeLevel7 .    
+
+### https://iso14224.org/skos/SubseaPressureVesselCoalescer
+vocab:SubseaPressureVesselCoalescer
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel coalescer"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "CA"^^vocab:14224EqCodeLevel7 .     
+
+### https://iso14224.org/skos/SubseaPressureVesselCyclone
+vocab:SubseaPressureVesselCyclone
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel cyclone"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "CY"^^vocab:14224EqCodeLevel7 .  
+
+### https://iso14224.org/skos/SubseaPressureVesselHydroCyclone
+vocab:SubseaPressureVesselHydroCyclone
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel hydro cyclone"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "HY"^^vocab:14224EqCodeLevel7 .       
+
+### https://iso14224.org/skos/SubseaPressureVesselScrubber      
+vocab:SubseaPressureVesselScrubber
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel scrubber"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "SB"^^vocab:14224EqCodeLevel7 .     
+
+### https://iso14224.org/skos/SubseaPressureVesselSeparator      
+vocab:SubseaPressureVesselSeparator
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel separator"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "SE"^^vocab:14224EqCodeLevel7 .  
+
+### https://iso14224.org/skos/SubseaPressureVesselSlugCatcher      
+vocab:SubseaPressureVesselSlugCatcher
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel slug catcher"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "SC"^^vocab:14224EqCodeLevel7 .   
+
+### https://iso14224.org/skos/SubseaPressureVesselSurgeDrum      
+vocab:SubseaPressureVesselSurgeDrum
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea pressure vessel surge drum"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPressureVesselClass ;
+    skos:notation "SD"^^vocab:14224EqCodeLevel7 .    
+
+### https://iso14224.org/skos/SubseaPipelineFlexible    
+vocab:SubseaPipelineFlexible
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;
+    skos:prefLabel "Subsea flexible pipeline"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPipelineClass ;
+    skos:notation "FL"^^vocab:14224EqCodeLevel7 .
+
+### https://iso14224.org/skos/SubseaPipelineRigid    
+vocab:SubseaPipelineRigid
+    a skos:Concept ;
+    skos:inScheme vocab:appendixA ;  
+    skos:prefLabel "Subsea rigid pipeline"@en ;
+    vocab:mapsToTerm vocab:EquipmentType ;
+    vocab:taxonomicLevelNumber "Level 7" ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPipelineClass ;
+    skos:notation "RI"^^vocab:14224EqCodeLevel7 .    
+
+##############################################################################################################
+### Level 6 equipment codes
+##############################################################################################################
+
+vocab:14224EqCodeLevel6
     rdf:value (
-        "BL"^^i14224skos:14224EqCodeLevel6 "CE"^^i14224skos:14224EqCodeLevel6 "CF"^^i14224skos:14224EqCodeLevel6 "CL"^^i14224skos:14224EqCodeLevel6
-        "CO"^^i14224skos:14224EqCodeLevel6 "CR"^^i14224skos:14224EqCodeLevel6 "CV"^^i14224skos:14224EqCodeLevel6 "EC"^^i14224skos:14224EqCodeLevel6
-        "EG"^^i14224skos:14224EqCodeLevel6 "EM"^^i14224skos:14224EqCodeLevel6 "ER"^^i14224skos:14224EqCodeLevel6 "FC"^^i14224skos:14224EqCodeLevel6
-        "FF"^^i14224skos:14224EqCodeLevel6 "FG"^^i14224skos:14224EqCodeLevel6 "FI"^^i14224skos:14224EqCodeLevel6 "FS"^^i14224skos:14224EqCodeLevel6
-        "GT"^^i14224skos:14224EqCodeLevel6 "HB"^^i14224skos:14224EqCodeLevel6 "HE"^^i14224skos:14224EqCodeLevel6 "IG"^^i14224skos:14224EqCodeLevel6
-        "IP"^^i14224skos:14224EqCodeLevel6 "LA"^^i14224skos:14224EqCodeLevel6 "LB"^^i14224skos:14224EqCodeLevel6 "LE"^^i14224skos:14224EqCodeLevel6
-        "MI"^^i14224skos:14224EqCodeLevel6 "NO"^^i14224skos:14224EqCodeLevel6 "PC"^^i14224skos:14224EqCodeLevel6 "PI"^^i14224skos:14224EqCodeLevel6
-        "PL"^^i14224skos:14224EqCodeLevel6 "PT"^^i14224skos:14224EqCodeLevel6 "PU"^^i14224skos:14224EqCodeLevel6 "SE"^^i14224skos:14224EqCodeLevel6
-        "SG"^^i14224skos:14224EqCodeLevel6 "SI"^^i14224skos:14224EqCodeLevel6 "ST"^^i14224skos:14224EqCodeLevel6 "SW"^^i14224skos:14224EqCodeLevel6
-        "TA"^^i14224skos:14224EqCodeLevel6 "TC"^^i14224skos:14224EqCodeLevel6 "TE"^^i14224skos:14224EqCodeLevel6 "TU"^^i14224skos:14224EqCodeLevel6
-        "UP"^^i14224skos:14224EqCodeLevel6 "VA"^^i14224skos:14224EqCodeLevel6 "VE"^^i14224skos:14224EqCodeLevel6 "WI"^^i14224skos:14224EqCodeLevel6
+        "BL"^^vocab:14224EqCodeLevel6 "CE"^^vocab:14224EqCodeLevel6 "CF"^^vocab:14224EqCodeLevel6 "CL"^^vocab:14224EqCodeLevel6
+        "CO"^^vocab:14224EqCodeLevel6 "CR"^^vocab:14224EqCodeLevel6 "CV"^^vocab:14224EqCodeLevel6 "EC"^^vocab:14224EqCodeLevel6
+        "EG"^^vocab:14224EqCodeLevel6 "EM"^^vocab:14224EqCodeLevel6 "ER"^^vocab:14224EqCodeLevel6 "FC"^^vocab:14224EqCodeLevel6
+        "FF"^^vocab:14224EqCodeLevel6 "FG"^^vocab:14224EqCodeLevel6 "FI"^^vocab:14224EqCodeLevel6 "FS"^^vocab:14224EqCodeLevel6
+        "GT"^^vocab:14224EqCodeLevel6 "HB"^^vocab:14224EqCodeLevel6 "HE"^^vocab:14224EqCodeLevel6 "IG"^^vocab:14224EqCodeLevel6
+        "IP"^^vocab:14224EqCodeLevel6 "LA"^^vocab:14224EqCodeLevel6 "LB"^^vocab:14224EqCodeLevel6 "LE"^^vocab:14224EqCodeLevel6
+        "MI"^^vocab:14224EqCodeLevel6 "NO"^^vocab:14224EqCodeLevel6 "PC"^^vocab:14224EqCodeLevel6 "PI"^^vocab:14224EqCodeLevel6
+        "PL"^^vocab:14224EqCodeLevel6 "PT"^^vocab:14224EqCodeLevel6 "PU"^^vocab:14224EqCodeLevel6 "SE"^^vocab:14224EqCodeLevel6
+        "SG"^^vocab:14224EqCodeLevel6 "SI"^^vocab:14224EqCodeLevel6 "ST"^^vocab:14224EqCodeLevel6 "SW"^^vocab:14224EqCodeLevel6
+        "TA"^^vocab:14224EqCodeLevel6 "TC"^^vocab:14224EqCodeLevel6 "TE"^^vocab:14224EqCodeLevel6 "TU"^^vocab:14224EqCodeLevel6
+        "UP"^^vocab:14224EqCodeLevel6 "VA"^^vocab:14224EqCodeLevel6 "VE"^^vocab:14224EqCodeLevel6 "WI"^^vocab:14224EqCodeLevel6
     ) .
 
 
-i14224skos:14224EqCodeLevel7 
+vocab:14224EqCodeLevel7 
     rdf:value (
-        "AB"^^i14224skos:14224EqCodeLevel7 "AC"^^i14224skos:14224EqCodeLevel7 "AD"^^i14224skos:14224EqCodeLevel7 "AF"^^i14224skos:14224EqCodeLevel7
-        "AN"^^i14224skos:14224EqCodeLevel7 "AO"^^i14224skos:14224EqCodeLevel7 "AS"^^i14224skos:14224EqCodeLevel7 "AX"^^i14224skos:14224EqCodeLevel7
-        "BA"^^i14224skos:14224EqCodeLevel7 "BF"^^i14224skos:14224EqCodeLevel7 "BH"^^i14224skos:14224EqCodeLevel7 "BM"^^i14224skos:14224EqCodeLevel7
-        "BP"^^i14224skos:14224EqCodeLevel7 "BS"^^i14224skos:14224EqCodeLevel7 "BY"^^i14224skos:14224EqCodeLevel7 "CA"^^i14224skos:14224EqCodeLevel7
-        "CE"^^i14224skos:14224EqCodeLevel7 "CH"^^i14224skos:14224EqCodeLevel7 "CO"^^i14224skos:14224EqCodeLevel7 "CY"^^i14224skos:14224EqCodeLevel7
-        "DA"^^i14224skos:14224EqCodeLevel7 "DC"^^i14224skos:14224EqCodeLevel7 "DE"^^i14224skos:14224EqCodeLevel7 "DF"^^i14224skos:14224EqCodeLevel7
-        "DI"^^i14224skos:14224EqCodeLevel7 "DN"^^i14224skos:14224EqCodeLevel7 "DO"^^i14224skos:14224EqCodeLevel7 "DP"^^i14224skos:14224EqCodeLevel7
-        "DR"^^i14224skos:14224EqCodeLevel7 "DT"^^i14224skos:14224EqCodeLevel7 "EB"^^i14224skos:14224EqCodeLevel7 "EF"^^i14224skos:14224EqCodeLevel7
-        "EH"^^i14224skos:14224EqCodeLevel7 "ES"^^i14224skos:14224EqCodeLevel7 "EW"^^i14224skos:14224EqCodeLevel7 "FB"^^i14224skos:14224EqCodeLevel7
-        "FD"^^i14224skos:14224EqCodeLevel7 "FL"^^i14224skos:14224EqCodeLevel7 "FR"^^i14224skos:14224EqCodeLevel7 "FS"^^i14224skos:14224EqCodeLevel7
-        "GA"^^i14224skos:14224EqCodeLevel7 "GE"^^i14224skos:14224EqCodeLevel7 "GL"^^i14224skos:14224EqCodeLevel7 "HA"^^i14224skos:14224EqCodeLevel7
-        "HD"^^i14224skos:14224EqCodeLevel7 "HG"^^i14224skos:14224EqCodeLevel7 "HO"^^i14224skos:14224EqCodeLevel7 "HT"^^i14224skos:14224EqCodeLevel7
-        "HV"^^i14224skos:14224EqCodeLevel7 "HW"^^i14224skos:14224EqCodeLevel7 "HY"^^i14224skos:14224EqCodeLevel7 "IF"^^i14224skos:14224EqCodeLevel7
-        "IN"^^i14224skos:14224EqCodeLevel7 "LC"^^i14224skos:14224EqCodeLevel7 "LO"^^i14224skos:14224EqCodeLevel7 "LP"^^i14224skos:14224EqCodeLevel7
-        "LR"^^i14224skos:14224EqCodeLevel7 "LS"^^i14224skos:14224EqCodeLevel7 "LV"^^i14224skos:14224EqCodeLevel7 "MD"^^i14224skos:14224EqCodeLevel7
-        "MO"^^i14224skos:14224EqCodeLevel7 "MS"^^i14224skos:14224EqCodeLevel7 "NE"^^i14224skos:14224EqCodeLevel7 "NF"^^i14224skos:14224EqCodeLevel7
-        "OH"^^i14224skos:14224EqCodeLevel7 "OT"^^i14224skos:14224EqCodeLevel7 "OV"^^i14224skos:14224EqCodeLevel7 "P"^^i14224skos:14224EqCodeLevel7
-        "PA"^^i14224skos:14224EqCodeLevel7 "PB"^^i14224skos:14224EqCodeLevel7 "PC"^^i14224skos:14224EqCodeLevel7 "PF"^^i14224skos:14224EqCodeLevel7
-        "PG"^^i14224skos:14224EqCodeLevel7 "PI"^^i14224skos:14224EqCodeLevel7 "PO"^^i14224skos:14224EqCodeLevel7 "PS"^^i14224skos:14224EqCodeLevel7
-        "PT"^^i14224skos:14224EqCodeLevel7 "RE"^^i14224skos:14224EqCodeLevel7 "RL"^^i14224skos:14224EqCodeLevel7 "RO"^^i14224skos:14224EqCodeLevel7
-        "S"^^i14224skos:14224EqCodeLevel7 "SA"^^i14224skos:14224EqCodeLevel7 "SB"^^i14224skos:14224EqCodeLevel7 "SC"^^i14224skos:14224EqCodeLevel7
-        "SD"^^i14224skos:14224EqCodeLevel7 "SE"^^i14224skos:14224EqCodeLevel7 "SL"^^i14224skos:14224EqCodeLevel7 "SP"^^i14224skos:14224EqCodeLevel7
-        "SR"^^i14224skos:14224EqCodeLevel7 "SS"^^i14224skos:14224EqCodeLevel7 "ST"^^i14224skos:14224EqCodeLevel7 "SV"^^i14224skos:14224EqCodeLevel7
-        "SW"^^i14224skos:14224EqCodeLevel7 "TD"^^i14224skos:14224EqCodeLevel7 "TE"^^i14224skos:14224EqCodeLevel7 "TI"^^i14224skos:14224EqCodeLevel7
-        "TO"^^i14224skos:14224EqCodeLevel7 "TS"^^i14224skos:14224EqCodeLevel7 "UB"^^i14224skos:14224EqCodeLevel7 "UD"^^i14224skos:14224EqCodeLevel7
-        "US"^^i14224skos:14224EqCodeLevel7 "UT"^^i14224skos:14224EqCodeLevel7 "VI"^^i14224skos:14224EqCodeLevel7 "WA"^^i14224skos:14224EqCodeLevel7
-        "WE"^^i14224skos:14224EqCodeLevel7 "WM"^^i14224skos:14224EqCodeLevel7
+        "AB"^^vocab:14224EqCodeLevel7 "AC"^^vocab:14224EqCodeLevel7 "AD"^^vocab:14224EqCodeLevel7 "AF"^^vocab:14224EqCodeLevel7
+        "AN"^^vocab:14224EqCodeLevel7 "AO"^^vocab:14224EqCodeLevel7 "AS"^^vocab:14224EqCodeLevel7 "AX"^^vocab:14224EqCodeLevel7
+        "BA"^^vocab:14224EqCodeLevel7 "BF"^^vocab:14224EqCodeLevel7 "BH"^^vocab:14224EqCodeLevel7 "BM"^^vocab:14224EqCodeLevel7
+        "BP"^^vocab:14224EqCodeLevel7 "BS"^^vocab:14224EqCodeLevel7 "BY"^^vocab:14224EqCodeLevel7 "CA"^^vocab:14224EqCodeLevel7
+        "CE"^^vocab:14224EqCodeLevel7 "CH"^^vocab:14224EqCodeLevel7 "CO"^^vocab:14224EqCodeLevel7 "CY"^^vocab:14224EqCodeLevel7
+        "DA"^^vocab:14224EqCodeLevel7 "DC"^^vocab:14224EqCodeLevel7 "DE"^^vocab:14224EqCodeLevel7 "DF"^^vocab:14224EqCodeLevel7
+        "DI"^^vocab:14224EqCodeLevel7 "DN"^^vocab:14224EqCodeLevel7 "DO"^^vocab:14224EqCodeLevel7 "DP"^^vocab:14224EqCodeLevel7
+        "DR"^^vocab:14224EqCodeLevel7 "DT"^^vocab:14224EqCodeLevel7 "EB"^^vocab:14224EqCodeLevel7 "EF"^^vocab:14224EqCodeLevel7
+        "EH"^^vocab:14224EqCodeLevel7 "ES"^^vocab:14224EqCodeLevel7 "EW"^^vocab:14224EqCodeLevel7 "FB"^^vocab:14224EqCodeLevel7
+        "FD"^^vocab:14224EqCodeLevel7 "FL"^^vocab:14224EqCodeLevel7 "FR"^^vocab:14224EqCodeLevel7 "FS"^^vocab:14224EqCodeLevel7
+        "GA"^^vocab:14224EqCodeLevel7 "GE"^^vocab:14224EqCodeLevel7 "GL"^^vocab:14224EqCodeLevel7 "HA"^^vocab:14224EqCodeLevel7
+        "HD"^^vocab:14224EqCodeLevel7 "HG"^^vocab:14224EqCodeLevel7 "HO"^^vocab:14224EqCodeLevel7 "HT"^^vocab:14224EqCodeLevel7
+        "HV"^^vocab:14224EqCodeLevel7 "HW"^^vocab:14224EqCodeLevel7 "HY"^^vocab:14224EqCodeLevel7 "IF"^^vocab:14224EqCodeLevel7
+        "IN"^^vocab:14224EqCodeLevel7 "LC"^^vocab:14224EqCodeLevel7 "LO"^^vocab:14224EqCodeLevel7 "LP"^^vocab:14224EqCodeLevel7
+        "LR"^^vocab:14224EqCodeLevel7 "LS"^^vocab:14224EqCodeLevel7 "LV"^^vocab:14224EqCodeLevel7 "MD"^^vocab:14224EqCodeLevel7
+        "MO"^^vocab:14224EqCodeLevel7 "MS"^^vocab:14224EqCodeLevel7 "NE"^^vocab:14224EqCodeLevel7 "NF"^^vocab:14224EqCodeLevel7
+        "OH"^^vocab:14224EqCodeLevel7 "OT"^^vocab:14224EqCodeLevel7 "OV"^^vocab:14224EqCodeLevel7 "P"^^vocab:14224EqCodeLevel7
+        "PA"^^vocab:14224EqCodeLevel7 "PB"^^vocab:14224EqCodeLevel7 "PC"^^vocab:14224EqCodeLevel7 "PF"^^vocab:14224EqCodeLevel7
+        "PG"^^vocab:14224EqCodeLevel7 "PI"^^vocab:14224EqCodeLevel7 "PO"^^vocab:14224EqCodeLevel7 "PS"^^vocab:14224EqCodeLevel7
+        "PT"^^vocab:14224EqCodeLevel7 "RE"^^vocab:14224EqCodeLevel7 "RL"^^vocab:14224EqCodeLevel7 "RO"^^vocab:14224EqCodeLevel7
+        "S"^^vocab:14224EqCodeLevel7 "SA"^^vocab:14224EqCodeLevel7 "SB"^^vocab:14224EqCodeLevel7 "SC"^^vocab:14224EqCodeLevel7
+        "SD"^^vocab:14224EqCodeLevel7 "SE"^^vocab:14224EqCodeLevel7 "SL"^^vocab:14224EqCodeLevel7 "SP"^^vocab:14224EqCodeLevel7
+        "SR"^^vocab:14224EqCodeLevel7 "SS"^^vocab:14224EqCodeLevel7 "ST"^^vocab:14224EqCodeLevel7 "SV"^^vocab:14224EqCodeLevel7
+        "SW"^^vocab:14224EqCodeLevel7 "TD"^^vocab:14224EqCodeLevel7 "TE"^^vocab:14224EqCodeLevel7 "TI"^^vocab:14224EqCodeLevel7
+        "TO"^^vocab:14224EqCodeLevel7 "TS"^^vocab:14224EqCodeLevel7 "UB"^^vocab:14224EqCodeLevel7 "UD"^^vocab:14224EqCodeLevel7
+        "US"^^vocab:14224EqCodeLevel7 "UT"^^vocab:14224EqCodeLevel7 "VI"^^vocab:14224EqCodeLevel7 "WA"^^vocab:14224EqCodeLevel7
+        "WE"^^vocab:14224EqCodeLevel7 "WM"^^vocab:14224EqCodeLevel7
     ) .
 
 
