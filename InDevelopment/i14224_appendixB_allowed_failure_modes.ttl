@@ -1,4 +1,5 @@
-@prefix i14224: <https://iso14224.org/ontology/i14224/rdl/> .
+@prefix i14224: <https://iso14224.org/ontology/rdl/> .
+@prefix vocab: <https://iso14224.org/skos/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -44,14 +45,14 @@ i14224:hasFailedEquipment rdf:type owl:ObjectProperty ;
 #################################################################
 
 i14224:FireDetector rdf:type owl:Class ;
-    rdfs:subClassOf i14224:FireAndGasDetectorClass ;
+    rdfs:subClassOf vocab:FireAndGasDetectorClass ;
     rdfs:label "Fire detector"@en ;
     skos:definition "fire-detector equipment class grouping used for ISO 14224 Table B.9 failure-mode-code validation"@en ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixB/allowed-failure-modes> ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Table B.9"@en .
 
 i14224:GasDetector rdf:type owl:Class ;
-    rdfs:subClassOf i14224:FireAndGasDetectorClass ;
+    rdfs:subClassOf vocab:FireAndGasDetectorClass ;
     rdfs:label "Gas detector"@en ;
     skos:definition "gas-detector equipment class grouping used for ISO 14224 Table B.9 failure-mode-code validation"@en ;
     rdfs:isDefinedBy <https://iso14224.org/ontology/i14224/ont/appendixB/allowed-failure-modes> ;
@@ -70,7 +71,7 @@ i14224:OtherGasDetector rdfs:subClassOf i14224:GasDetector .
 #    Allowed failure modes by equipment class - Tables B.6-B.10
 #################################################################
 
-i14224:CombustionEngineClass i14224:hasAllowedFailureMode
+vocab:CombustionEngineClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -93,7 +94,7 @@ i14224:CombustionEngineClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:CompressorClass i14224:hasAllowedFailureMode
+vocab:CompressorClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -116,7 +117,7 @@ i14224:CompressorClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:ElectricGeneratorClass i14224:hasAllowedFailureMode
+vocab:ElectricGeneratorClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:external_leakage_utility_medium ,
@@ -134,7 +135,7 @@ i14224:ElectricGeneratorClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:ElectricMotorClass i14224:hasAllowedFailureMode
+vocab:ElectricMotorClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -154,7 +155,7 @@ i14224:ElectricMotorClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:GasTurbineClass i14224:hasAllowedFailureMode
+vocab:GasTurbineClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -177,7 +178,7 @@ i14224:GasTurbineClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:PumpClass i14224:hasAllowedFailureMode
+vocab:PumpClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -199,7 +200,7 @@ i14224:PumpClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:SteamTurbineClass i14224:hasAllowedFailureMode
+vocab:SteamTurbineClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -222,7 +223,7 @@ i14224:SteamTurbineClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:TurboexpanderClass i14224:hasAllowedFailureMode
+vocab:TurboexpanderClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:erratic_output ,
@@ -244,7 +245,7 @@ i14224:TurboexpanderClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:CraneClass i14224:hasAllowedFailureMode
+vocab:CraneClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:external_leakage_utility_medium ,
@@ -264,7 +265,7 @@ i14224:CraneClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:HeatExchangerClass i14224:hasAllowedFailureMode
+vocab:HeatExchangerClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
@@ -278,7 +279,7 @@ i14224:HeatExchangerClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:HeaterAndBoilerClass i14224:hasAllowedFailureMode
+vocab:HeaterAndBoilerClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
@@ -293,7 +294,7 @@ i14224:HeaterAndBoilerClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:PipingClass i14224:hasAllowedFailureMode
+vocab:PipingClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:external_leakage_process_medium ,
@@ -310,7 +311,7 @@ i14224:PipingClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:VesselClass i14224:hasAllowedFailureMode
+vocab:SubseaPressureVesselClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
@@ -323,7 +324,7 @@ i14224:VesselClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:WinchClass i14224:hasAllowedFailureMode
+vocab:WinchClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:breakdown ,
         i14224:external_leakage_utility_medium ,
@@ -344,7 +345,7 @@ i14224:WinchClass i14224:hasAllowedFailureMode
         i14224:vibration ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:TurretClass i14224:hasAllowedFailureMode
+vocab:TurretClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:failure_to_connect ,
         i14224:failure_to_disconnect ,
@@ -360,7 +361,7 @@ i14224:TurretClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:SwivelClass i14224:hasAllowedFailureMode
+vocab:SwivelClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
@@ -378,7 +379,7 @@ i14224:SwivelClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:UninterruptiblePowerSupplyClass i14224:hasAllowedFailureMode
+vocab:UninterruptiblePowerSupplyClass i14224:hasAllowedFailureMode
         i14224:erratic_output ,
         i14224:failure_to_function_on_demand ,
         i14224:faulty_output_frequency ,
@@ -392,7 +393,7 @@ i14224:UninterruptiblePowerSupplyClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:PowerTransformerClass i14224:hasAllowedFailureMode
+vocab:PowerTransformerClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_utility_medium ,
         i14224:failure_to_function_on_demand ,
@@ -407,7 +408,7 @@ i14224:PowerTransformerClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:FireDetectorClass i14224:hasAllowedFailureMode
+vocab:FireDetectorClass i14224:hasAllowedFailureMode
         i14224:erratic_output ,
         i14224:failure_to_function_on_demand ,
         i14224:high_output ,
@@ -421,7 +422,7 @@ i14224:FireDetectorClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:GasDetectorClass i14224:hasAllowedFailureMode
+vocab:GasDetectorClass i14224:hasAllowedFailureMode
         i14224:high_output ,
         i14224:low_output ,
         i14224:no_output ,
@@ -433,7 +434,7 @@ i14224:GasDetectorClass i14224:hasAllowedFailureMode
         i14224:very_low_output ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:InputDeviceClass i14224:hasAllowedFailureMode
+vocab:InputDeviceClass i14224:hasAllowedFailureMode
         i14224:erratic_output ,
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
@@ -447,7 +448,7 @@ i14224:InputDeviceClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:ControlLogicUnitClass i14224:hasAllowedFailureMode
+vocab:ControlLogicUnitClass i14224:hasAllowedFailureMode
         i14224:erratic_output ,
         i14224:failure_to_function_on_demand ,
         i14224:high_output ,
@@ -457,7 +458,7 @@ i14224:ControlLogicUnitClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:ValveClass i14224:hasAllowedFailureMode
+vocab:ValveClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:delayed_operation ,
         i14224:external_leakage_process_medium ,
@@ -476,7 +477,7 @@ i14224:ValveClass i14224:hasAllowedFailureMode
         i14224:unknown_failure_mode ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:SubseaProductionControlClass i14224:hasAllowedFailureMode
+vocab:SubseaProductionControlClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:failure_to_function_on_demand ,
@@ -489,7 +490,7 @@ i14224:SubseaProductionControlClass i14224:hasAllowedFailureMode
         i14224:spurious_operation ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:XmasTreeClass i14224:hasAllowedFailureMode
+vocab:SubseaWellHeadAndXmasTreeClass i14224:hasAllowedFailureMode
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
         i14224:failure_to_close_on_demand ,
@@ -505,7 +506,7 @@ i14224:XmasTreeClass i14224:hasAllowedFailureMode
         i14224:structural_deficiency ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:SubseaPumpClass i14224:hasAllowedFailureMode
+vocab:SubseaPumpClass i14224:hasAllowedFailureMode
         i14224:abnormal_instrument_reading ,
         i14224:external_leakage_process_medium ,
         i14224:failure_to_function_on_demand ,
@@ -516,7 +517,7 @@ i14224:SubseaPumpClass i14224:hasAllowedFailureMode
         i14224:spurious_operation ;
     cmnsav:directSource "ISO 14224:2006 Appendix B Tables B.6-B.10"@en .
 
-i14224:RiserClass i14224:hasAllowedFailureMode
+vocab:RiserClass i14224:hasAllowedFailureMode
         i14224:external_leakage_process_medium ,
         i14224:external_leakage_utility_medium ,
         i14224:internal_leakage ,

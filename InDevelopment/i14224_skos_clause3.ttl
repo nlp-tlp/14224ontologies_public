@@ -1,5 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix i14224: <https://iso14224.org/skos/> .
+@prefix vocab: <https://iso14224.org/skos/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,901 +8,999 @@
 @prefix schema: <http://schema.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 
-<https://iso14224.org/skos/terms> rdf:type owl:Ontology ;
-    owl:versionIRI <https://iso14224.org/skos/terms/1.0> ;
+<https://iso14224.org/skos/terms>
+    a skos:ConceptScheme , owl:Ontology ;
+    dcterms:title "ISO 14224 Vocabulary"@en ;
+    dcterms:description "A SKOS vocabulary of terms from ISO 14224."@en ;
     dcterms:creator <https://orcid.org/0000-0002-7336-3932> ;
     dcterms:license <https://github.com/nlp-tlp/14224ontologies_public/blob/main/LICENSE> ;
     dcterms:rights "See GitHub"@en ;
     rdfs:comment "Terms and definitions for Clause 3 of ISO 14224:2023 represented as SKOS concepts and collections."@en .
 
 
-# Global concept scheme
+# New terms added to create SKOS Collections that are not in the Standard
 
-i14224:StandardISO14224 a skos:ConceptScheme;
-    skos:definition "ISO 14224:2023 standard for the collection and exchange of reliability and maintenance data for equipment"@en ;
-    skos:prefLabel "ISO 14224 standard"@en .
-
-#   A deliberate modelling choice is to present the terms in Clause 3 as  flat ISO 14224 Clause 3 controlled vocabulary organised with SKOS Collections. Collections allows for grouping of related terms such as those relating to failure, maintenance, errors and so on. The alternative is to create a taxonomy but since these terms are not presented as a taxonomy in ISO 14224 itself, using SKOS Collections provides a flexible way to organise and relate the terms.
-
-
-# New terms added to create SKOS Collections
-
-i14224:TestType a skos:Collection ;
+vocab:TestType a skos:Collection ;
     skos:definition "label describing the nature of a test"@en ;
     skos:example "on demand test, periodic test"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
     skos:prefLabel "type of test"@en ;
+    skos:inScheme vocab:terms ;
     skos:member
-        i14224:Demand,
-        i14224:PeriodicTest .
+        vocab:Demand,
+        vocab:PeriodicTest .
 
 
-i14224:EquipmentStateTerms a skos:Collection ;
+vocab:EquipmentStateTerms a skos:Collection ;
     skos:definition "process in which a material entity (item) that participates in the process has a condition that remains unchanged"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
     skos:prefLabel "equipment state terms"@en ;
+    skos:inScheme vocab:terms ;
     skos:member
-        i14224:DownState,
-        i14224:IdleState,
-        i14224:OperatingState,
-        i14224:UpState .
+        vocab:DownState,
+        vocab:IdleState,
+        vocab:OperatingState,
+        vocab:UpState .
 
-i14224:EquipmentReliabilityDataType a skos:Collection ;
+vocab:EquipmentReliabilityDataType a skos:Collection ;
     skos:definition "label why the data is collected"@en ;
     skos:example "reliability data, maintenance data"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
     skos:prefLabel "equipment reliability data terms"@en ;
+    skos:inScheme vocab:terms ;
     skos:member
-      i14224:EquipmentData,
-      i14224:FailureData,
-      i14224:GenericReliabilityData,
-      i14224:MaintenanceData,
-      i14224:ReliabilityData .
+      vocab:EquipmentData,
+      vocab:FailureData,
+      vocab:GenericReliabilityData,
+      vocab:MaintenanceData,
+      vocab:ReliabilityData .
 
-i14224:ErrorType a skos:Collection ;
+vocab:ErrorType a skos:Collection ;
     skos:definition "label describing the different types of errors"@en ;
     skos:example "human error, software error"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "type of error"@en ;
     skos:member
-        i14224:HumanError,
-        i14224:SoftwareError .
+        vocab:HumanError,
+        vocab:SoftwareError .
 
-i14224:MaintenanceStrategyTerms a skos:Collection ;
+vocab:MaintenanceStrategyTerms a skos:Collection ;
     skos:definition "strategy for maintenance of a specific item"@en ;
     skos:example "corrective maintenance, condition-based maintenance, opportunistic maintenance, planned maintenance, predictive maintenance, reactive maintenance"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance strategy terms"@en ;
     skos:scopeNote ""@en ;
         skos:member
-        i14224:ConditionBasedMaintenance,
-        i14224:CorrectiveMaintenance,
-        i14224:OpportunityMaintenance,
-        i14224:PlannedMaintenance,
-        i14224:PreventativeMaintenance,
-        i14224:PredictiveMaintenance .
+        vocab:ConditionBasedMaintenance,
+        vocab:CorrectiveMaintenance,
+        vocab:OpportunityMaintenance,
+        vocab:PlannedMaintenance,
+        vocab:PreventiveMaintenance,
+        vocab:PredictiveMaintenance .
 
       
 
 
-i14224:FailureEventTypeTerms a skos:Collection ;
+vocab:FailureEventTypeTerms a skos:Collection ;
     skos:definition "label describing the way engineers commonly describe failure events"@en ;
     skos:example "critical, hidden, common cause"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure event type terms"@en ;
     skos:scopeNote ""@en ;
     skos:member
-        i14224:CommonCauseFailures,
-        i14224:CommonModeFailures,
-        i14224:CriticalFailure,
-        i14224:DegradedFailure,
-        i14224:FailureDueToDemand,
-        i14224:FailureOnDemand,
-        i14224:HiddenFailure,
-        i14224:IncipientFailure,
-        i14224:NonCriticalFailure,
-        i14224:RandomFailure,
-        i14224:SafetyCriticalFailure,
-        i14224:SystematicFailure ,
-        i14224:Trip .
+        vocab:CommonCauseFailures,
+        vocab:CommonModeFailures,
+        vocab:CriticalFailure,
+        vocab:DegradedFailure,
+        vocab:FailureDueToDemand,
+        vocab:FailureOnDemand,
+        vocab:HiddenFailure,
+        vocab:IncipientFailure,
+        vocab:NonCriticalFailure,
+        vocab:RandomFailure,
+        vocab:SafetyCriticalFailure,
+        vocab:SystematicFailure ,
+        vocab:Trip .
 
 
-i14224:ReliabilityMeasureTerms a skos:Collection ;
+vocab:ReliabilityMeasureTerms a skos:Collection ;
     skos:definition "terms that define the reliability-related performance of an item "@en ;
     skos:example "reliability, maintainability, availability"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "reliability measures"@en ;
     skos:member
-        i14224:ActiveMaintenanceTime,
-        i14224:ActiveRepairTime,
-        i14224:Availability,
-        i14224:FailureFrequency ,
-        i14224:FailureRate ,
-        i14224:Integrity ,
-        i14224:LogisticDelay ,
-        i14224:MaintenanceSupportability ,
-        i14224:MeanCyclesToFailure ,
-        i14224:MeanNumberOfCycles ,
-        i14224:MeanActiveRepairTime ,
-        i14224:MeanElapsedTimeBetweenFailures ,
-        i14224:MeanOverallRepairingTime ,
-        i14224:MeanTimeToFailure ,
-        i14224:MeanTimeToRepair ,
-        i14224:MeanTimeToRestoration ,
-        i14224:MobilizationTime ,
-        i14224:OperatingTime ,
-        i14224:Reliability ,
-        i14224:SurveillancePeriod ,
-        i14224:UpTime .
+        vocab:ActiveMaintenanceTime,
+        vocab:ActiveRepairTime,
+        vocab:Availability,
+        vocab:FailureFrequency ,
+        vocab:FailureRate ,
+        vocab:Integrity ,
+        vocab:LogisticDelay ,
+        vocab:MaintenanceSupportability ,
+        vocab:MeanCyclesToFailure ,
+        vocab:MeanNumberOfCycles ,
+        vocab:MeanActiveRepairTime ,
+        vocab:MeanElapsedTimeBetweenFailures ,
+        vocab:MeanOverallRepairingTime ,
+        vocab:MeanTimeToFailure ,
+        vocab:MeanTimeToRepair ,
+        vocab:MeanTimeToRestoration ,
+        vocab:MobilizationTime ,
+        vocab:OperatingTime ,
+        vocab:Reliability ,
+        vocab:SurveillancePeriod ,
+        vocab:UpTime .
 
 
 # Terms defined in Clause 3 of ISO 14224 (scope notes not yet added)
 
-i14224:ActiveMaintenanceTime a skos:Concept ;
+vocab:ActiveMaintenanceTime a skos:Concept ;
     skos:definition "duration of a maintenance action, excluding logistic delay"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "active maintenance time"@en ;
     skos:scopeNote ""@en .
 
-i14224:ActiveRepairTime a skos:Concept ;
+vocab:ActiveRepairTime a skos:Concept ;
     skos:definition "effective time to achieve repair of an item"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "active repair time"@en ;
     skos:scopeNote ""@en .
 
-i14224:Availability a skos:Concept ;
+vocab:Availability a skos:Concept ;
     skos:definition "ability to be in a state to perform as required"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "availability"@en ;
     skos:scopeNote ""@en .
 
-i14224:Boundary a skos:Concept ;
+vocab:Boundary a skos:Concept ;
     skos:definition "interface between an item and its surroundings"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "boundary"@en ;
     skos:scopeNote ""@en .    
 
-i14224:CommonCauseFailures a skos:Concept ;
+vocab:CommonCauseFailures a skos:Concept ;
     skos:definition "failures of multiple items, which would otherwise be considered independent of one another, resulting from a single cause"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "common cause failures"@en ;
     skos:scopeNote "It is generally accepted that the failures occur simultaneously or within a short time of each other"@en .
 
-i14224:CommonModeFailures a skos:Concept ;
+vocab:CommonModeFailures a skos:Concept ;
     skos:definition "failures of different items characterized by the same failure mode"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "common mode failures"@en ;
     skos:scopeNote "Common mode failures can also be common cause failures"@en .
 
-i14224:ConditionBasedMaintenance a skos:Concept ;
+vocab:ConditionBasedMaintenance a skos:Concept ;
     skos:altLabel "cbm"@en ;
-    skos:definition "preventative maintenance based on assessment of physical condition"@en ;
+    skos:definition "preventive maintenance based on assessment of physical condition"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "condition based maintenance"@en ;
     skos:scopeNote ""@en .
 
-i14224:CorrectiveMaintenance a skos:Concept ;
+vocab:CorrectiveMaintenance a skos:Concept ;
     skos:altLabel "reactive maintenance"@en ;
     skos:definition "maintenance carried out after fault detection to effect restoration"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "corrective maintenance"@en ;
     skos:scopeNote ""@en .
 
-i14224:CriticalFailure a skos:Concept ;
+vocab:CriticalFailure a skos:Concept ;
     skos:definition "failure of an equipment unit that causes an immediate cessation of the ability to perform a required function"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "critical failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:Cycle a skos:Concept ;
+vocab:Cycle a skos:Concept ;
     skos:definition "operation and subsequent release/reset"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "cycle"@en ;
     skos:scopeNote ""@en .    
 
-i14224:DegradedFailure a skos:Concept ;
+vocab:DegradedFailure a skos:Concept ;
     skos:altLabel "partial failure"@en ;
     skos:definition "failure that does not cease the fundamental function(s), but compromises one or several functions"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "degraded failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:Demand a skos:Concept ;
+vocab:Demand a skos:Concept ;
     skos:altLabel "request"@en ;
     skos:definition "activation of the function (includes functional, operational and test activations)"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "demand"@en ;
     skos:scopeNote ""@en .
 
-i14224:DesignLife a skos:Concept ;
+vocab:DesignLife a skos:Concept ;
     skos:altLabel "design service life"@en ;
     skos:definition "planned usage time for the total system"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "designLife"@en ;
     skos:scopeNote ""@en .
 
-i14224:DetectionMethod a skos:Concept ;
+vocab:DetectionMethod a skos:Concept ;
     skos:altLabel "detection technique"@en ;
     skos:definition "method or activity by which a failure is discovered"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "detection method"@en ;
     skos:scopeNote ""@en .
     
-i14224:DownState a skos:Concept ;
+vocab:DownState a skos:Concept ;
     skos:altLabel "internal disabled state"@en,
         "internally disabled state"@en,
         "unavailable state"@en ;
-    skos:definition "state of being unable to perform as required, due to internal fault, or preventative maintenance"@en ;
+    skos:definition "state of being unable to perform as required, due to internal fault, or preventive maintenance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "down state"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:Downstream a skos:Concept ;
+vocab:Downstream a skos:Concept ;
     skos:definition "business category most commonly used in the petroleum industry to describe post-production processes"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "downstream"@en ;
     skos:scopeNote ""@en .
 
-i14224:Downtime a skos:Concept ;
+vocab:Downtime a skos:Concept ;
     skos:altLabel "unavailable time"@en ;
     skos:definition "time interval during which an item is in a down state "@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "downtime"@en ;
     skos:scopeNote ""@en .
 
-i14224:EquipmentClass a skos:Concept ;
+vocab:EquipmentClass a skos:Concept ;
     skos:altLabel "equipment category"@en ;
     skos:definition "class of similar type of equipment units"@en ;
     skos:example "e.g. pumps "@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "equipment class"@en ;
     skos:scopeNote ""@en .
 
-i14224:EquipmentData a skos:Concept ;
+vocab:EquipmentData a skos:Concept ;
     skos:altLabel "equipment information"@en ;
     skos:definition "technical, operational and environmental parameters characterizing the design and use of an equipment unit"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "equipment data"@en ;
     skos:scopeNote ""@en .
 
-i14224:EquipmentType a skos:Concept ;
+vocab:EquipmentType a skos:Concept ;
     skos:altLabel "asset type"@en ;
     skos:definition "particular feature of the design which is significantly different from the other design(s) within the same equipment class"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "equipment type"@en ;
     skos:scopeNote ""@en .
 
-i14224:EquipmentUnit a skos:Concept ;
+vocab:EquipmentUnit a skos:Concept ;
     skos:altLabel "asset"@en ;
     skos:altLabel "process unit"@en ;
     skos:altLabel "piece of equipment"@en ;
     skos:definition "specific equipment within an equipment class as defined by its boundary"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "equipment unit"@en ;
     skos:scopeNote ""@en .
 
-i14224:Error a skos:Concept ;
+vocab:Error a skos:Concept ;
     skos:altLabel "discrepancy"@en ;
     skos:definition "discrepancy between a computed, observed or measured value or condition and the true, specified or theoretically correct value or condition"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "error"@en ;
     skos:scopeNote ""@en .
 
-i14224:Failure a skos:Concept ;
+vocab:Failure a skos:Concept ;
     skos:altLabel "failure event"@en ;
     skos:altLabel "breakdown"@en ;
     skos:altLabel "malfunction"@en ;
     skos:definition "loss of ability to perform as required"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure (event)"@en ;
     skos:scopeNote "this concept as defined does not apply to items consisting of software only"@en .
 
 
-i14224:FailureCause a skos:Concept ;
+vocab:FailureCause a skos:Concept ;
     skos:altLabel "root cause"@en ;
     skos:definition "set of circumstances that leads to failure"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure cause"@en ;
     skos:scopeNote ""@en .
 
-i14224:FailureData a skos:Concept ;
+vocab:FailureData a skos:Concept ;
     skos:altLabel "failure information"@en ;
     skos:definition "data characterizing the occurrence of a failure event"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure data"@en ;
     skos:scopeNote ""@en .
 
-i14224:FailureDueToDemand a skos:Concept ;
+vocab:FailureDueToDemand a skos:Concept ;
     skos:definition "failure occurring on demand"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure due to demand"@en ;
     skos:scopeNote ""@en . 
 
-i14224:FailureFrequency a skos:Concept ;
+vocab:FailureFrequency a skos:Concept ;
     skos:definition "unconditional failure intensity; conditional probability per unit time that the item fails between t and t + dt, provided that it was working at time 0"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure frequency"@en ;
     skos:scopeNote ""@en .       
 
-i14224:FailureImpact a skos:Concept ;
+vocab:FailureImpact a skos:Concept ;
     skos:altLabel "failure consequence"@en,
         "failure effect"@en,
         "failure severity"@en ;
     skos:definition "effect of a failure on an equipment's function(s) or on the plant"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure impact"@en ;
     skos:scopeNote ""@en .
 
-i14224:FailureMechanism a skos:Concept ;
+vocab:FailureMechanism a skos:Concept ;
     skos:altLabel "degradation process"@en, "damage mechanism"@en, "deterioration mechanism"@en, "failure process"@en ;
     skos:definition "process that leads to failure"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure mechanism"@en ;
     skos:scopeNote ""@en .
 
-i14224:FailureMode a skos:Concept ;
+vocab:FailureMode a skos:Concept ;
     skos:altLabel "observed mode of failure"@en ;
     skos:definition "manner in which failure occurs"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure mode"@en ;
     skos:scopeNote ""@en .    
 
-i14224:FailureOnDemand a skos:Concept ;
+vocab:FailureOnDemand a skos:Concept ;
     skos:definition "failure likely to be observed when a demand occurs"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure on demand"@en ;
     skos:scopeNote "Failure on demand includes those failures occurred before the demand and the failures due to the demand"@en .
 
-i14224:FailureRate a skos:Concept ;
+vocab:FailureRate a skos:Concept ;
     skos:definition "conditional probability per unit time that the item fails between t and t + dt, provided that it has been working over 0, t"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "failure rate"@en ;
     skos:scopeNote ""@en .
 
-i14224:Fault a skos:Concept ;
+vocab:Fault a skos:Concept ;
     skos:altLabel "anomaly"@en, "defect"@en ;
     skos:definition "inability to perform as required, due to an internal state"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "fault"@en ;
     skos:scopeNote ""@en .
 
-i14224:GenericReliabilityData a skos:Concept ;
+vocab:GenericReliabilityData a skos:Concept ;
     skos:altLabel "generic data"@en ;
     skos:definition "reliability data covering families of similar equipment"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "generic reliability data"@en ;
     skos:scopeNote ""@en .
 
-i14224:HiddenFailure a skos:Concept ;
+vocab:HiddenFailure a skos:Concept ;
     skos:altLabel "latent failure"@en ;
     skos:definition "failure that is not immediately evident to operations and maintenance personnel"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "hidden failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:HumanError a skos:Concept ;
+vocab:HumanError a skos:Concept ;
     skos:altLabel "human mistake"@en ;
     skos:definition "discrepancy between the human action taken or omitted and that intended "@en ;
     skos:example "performing an incorrect action; omitting a required action "@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;     
     skos:prefLabel "human error"@en ;
     skos:scopeNote ""@en .
 
-i14224:HumanFatigue a skos:Concept ;
+vocab:HumanFatigue a skos:Concept ;
     skos:altLabel "fatigue"@en ;
     skos:definition "loss of physiological and psychological function as a result of extended wakefulness, heavy work, excessive stimulation, illness or stress"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "human fatigue"@en ;
     skos:scopeNote ""@en .
 
-i14224:IdleState a skos:Concept ;
+vocab:IdleState a skos:Concept ;
     skos:altLabel "standby state"@en ;
     skos:definition "non-operating up state during non-required time"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "idle state"@en ;
     skos:scopeNote ""@en .    
 
-i14224:IdleTime a skos:Concept ;
+vocab:IdleTime a skos:Concept ;
     skos:altLabel "standby time"@en ;
     skos:definition "time interval for which an item is in an idle state"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "idle time"@en ;
     skos:scopeNote ""@en .
 
-i14224:IncipientFailure a skos:Concept ;
+vocab:IncipientFailure a skos:Concept ;
     skos:altLabel "incipient defect"@en ;
     skos:definition "imperfection in the state or condition of an item so that a degraded or critical failure might (or might not) eventually be the expected result if corrective action is taken "@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "incipient failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:IndentureLevel a skos:Concept ;
+vocab:IndentureLevel a skos:Concept ;
     skos:altLabel "level of indentation"@en ;
     skos:definition "level of subdivision of an item from the point of view of maintenance action"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "indenture"@en ;
     skos:scopeNote ""@en .
 
-i14224:Integrity a skos:Concept ;
+vocab:Integrity a skos:Concept ;
     skos:altLabel "barrier integrity"@en ;
     skos:definition "ability of a barrier to function as required when needed"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "integrity"@en ;
     skos:scopeNote ""@en .
 
-i14224:Item a skos:Concept ;
+vocab:Item a skos:Concept ;
     skos:definition "subject being considered"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "item"@en ;
     skos:scopeNote ""@en .
 
-i14224:LatentFault a skos:Concept ;
+vocab:LatentFault a skos:Concept ;
     skos:altLabel "undetected fault"@en, "incipient fault"@en ;
     skos:definition "<of an item>fault that has not become apparent"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "latent fault"@en ;
     skos:scopeNote ""@en .
 
-i14224:LifeCycle a skos:Concept ;
+vocab:LifeCycle a skos:Concept ;
     skos:altLabel "asset lifespan"@en, "useful life"@en ;
     skos:definition "series of identifiable stages through which an item goes, from its conception to disposal"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "life cycle"@en ;
     skos:scopeNote ""@en .    
 
-i14224:LogisticDelay a skos:Concept ;
+vocab:LogisticDelay a skos:Concept ;
     skos:definition "delay, excluding administrative delay, incurred for the provision of resources needed for a maintenance action to proceed or continue"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "logistic delay"@en ;
     skos:scopeNote ""@en .
 
-i14224:Maintainability a skos:Concept ;
+vocab:Maintainability a skos:Concept ;
     skos:altLabel "serviceability"@en ;
     skos:definition "ability to be retained in, or restored to a state to perform as required, under given conditions of use and maintenance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintainability"@en ;
     skos:scopeNote ""@en .
 
-i14224:MaintainableItem a skos:Concept ;
+vocab:MaintainableItem a skos:Concept ;
     skos:definition "item that constitutes a part or an assembly of parts that is normally the lowest level in the equipment hierarchy during maintenance "@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintainable item"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:Maintenance a skos:Concept ;
+vocab:Maintenance a skos:Concept ;
     skos:definition "combination of all technical and management actions intended to retain an item in, or restore it to, a state in which it can perform as required "@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ; 
     skos:prefLabel "maintenance"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:MaintenanceConcept a skos:Concept ;
+vocab:MaintenanceConcept a skos:Concept ;
     skos:altLabel "maintenance policy"@en ;
     skos:definition "definition of the maintenance objectives, line of maintenance, indenture levels, maintenance levels, maintenance support, and their interrelationships"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance concept"@en ;
     skos:scopeNote ""@en .
 
-i14224:MaintenanceData a skos:Concept ;
+vocab:MaintenanceData a skos:Concept ;
     skos:altLabel "maintenance information"@en ;
     skos:definition "data characterizing the maintenance action planned or done"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance data"@en ;
     skos:scopeNote ""@en .    
 
 
-i14224:MaintenanceImpact a skos:Concept ;
+vocab:MaintenanceImpact a skos:Concept ;
     skos:altLabel "maintenance effect"@en ;
     skos:definition "effect of the maintenance on the plant or equipment's function(s)"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance impact"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:MaintenanceManHours a skos:Concept ;
+vocab:MaintenanceManHours a skos:Concept ;
     skos:altLabel "man-hours"@en ;
     skos:definition "accumulated duration of the individual maintenance times used by all maintenance personnel for a given type of maintenance action or over a given time interval"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance man-hours"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:MaintenancePlan a skos:Concept ;
+vocab:MaintenancePlan a skos:Concept ;
     skos:altLabel "service plan"@en ;
     skos:definition "structured and documented set of tasks that include the activities, procedures, resources and the time scale required to carry out maintenance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance plan"@en ;
     skos:scopeNote ""@en .
 
 
-i14224:MaintenanceRecord a skos:Concept ;
+vocab:MaintenanceRecord a skos:Concept ;
     skos:altLabel "maintenance log"@en ;
     skos:definition "part of maintenance documentation that contains all failures, faults and maintenance action relating to an item"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance record"@en ;
     skos:scopeNote ""@en .
 
-i14224:MaintenanceSupportability a skos:Concept ;
+vocab:MaintenanceSupportability a skos:Concept ;
     skos:altLabel "supportability"@en ;
     skos:definition "<of an item> ability to be supported to sustain the required availability with a defined operational profile and given logistic and maintenance resources"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "maintenance supportability"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanCyclesToFailure a skos:Concept ;
+vocab:MeanCyclesToFailure a skos:Concept ;
     skos:definition "expected number of cycles before the item fails"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean cycles to failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanNumberOfCycles a skos:Concept ;
+vocab:MeanNumberOfCycles a skos:Concept ;
     skos:definition "expected number of cycles per unit time"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean number of cycles"@en ;
     skos:scopeNote ""@en .    
 
-i14224:MeanActiveRepairTime a skos:Concept ;
+vocab:MeanActiveRepairTime a skos:Concept ;
     skos:altLabel "MART"@en ;
     skos:definition "expected active repair time"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean active repair time"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanElapsedTimeBetweenFailures a skos:Concept ;
+vocab:MeanElapsedTimeBetweenFailures a skos:Concept ;
     skos:definition "expected elapsed time between failures"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean elapsed time between failures"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanOverallRepairingTime a skos:Concept ;
+vocab:MeanOverallRepairingTime a skos:Concept ;
     skos:definition "expected time to achieve the following actions: the time spent before starting the repair; and, the effective time to repair; and, the time before the item is made available to be put back into operation"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean overall repairing time"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanTimeToFailure a skos:Concept ;
+vocab:MeanTimeToFailure a skos:Concept ;
     skos:altLabel "MTTF"@en ;
     skos:definition "expected time before the item fails"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean time to failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanTimeToRepair a skos:Concept ;
+vocab:MeanTimeToRepair a skos:Concept ;
     skos:altLabel "MTTR"@en ;
     skos:definition "expected time to achieve the repair of a failed item"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean time to repair"@en ;
     skos:scopeNote ""@en .
 
-i14224:MeanTimeToRestoration a skos:Concept ;
+vocab:MeanTimeToRestoration a skos:Concept ;
     skos:definition "expected time to the following actions: the time to detect the failure; and, the time spent before starting the repair; and, the effective time to repair; and, the time before the component is made available to be put back into operation"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mean time to restoration"@en ;
     skos:scopeNote ""@en .
 
-i14224:Midstream a skos:Concept ;
+vocab:Midstream a skos:Concept ;
     skos:definition "business category involving the processing, storage and transportation sectors of the petroleum industry"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "midstream"@en ;
     skos:scopeNote "Redundancy in IEC 61508 is called fault tolerance"@en .
 
-i14224:MobilizationTime a skos:Concept ;
+vocab:MobilizationTime a skos:Concept ;
     skos:definition "time to get all necessary resources available to execute maintenance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "mobilization time"@en ;
     skos:scopeNote ""@en .
 
-i14224:Modification a skos:Concept ;
+vocab:Modification a skos:Concept ;
     skos:definition "combination of all technical and administrative actions intended to change an item"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "modification"@en ;
     skos:scopeNote "Modification is not normally a part of maintenance, but is frequently performed by maintenance personnel"@en .    
 
-i14224:NonCriticalFailure a skos:Concept ;
+vocab:NonCriticalFailure a skos:Concept ;
     skos:altLabel "minor fault"@en, "minor defect"@en ;
     skos:definition "failure of an equipment unit that does not cause an immediate cessation of an ability to perform its required function"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "non-critical failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:OperatingState a skos:Concept ;
+vocab:OperatingState a skos:Concept ;
     skos:altLabel "utilized state"@en ;
     skos:definition "state of performing as required"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "operating state"@en ;
     skos:scopeNote ""@en .
 
-i14224:OperatingTime a skos:Concept ;
+vocab:OperatingTime a skos:Concept ;
     skos:altLabel "uptime"@en ;
     skos:definition "time interval during which an item is in an operating state"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "operating time"@en ;
     skos:scopeNote ""@en .
 
-i14224:OpportunityMaintenance a skos:Concept ;
+vocab:OpportunityMaintenance a skos:Concept ;
     skos:altLabel "opportunistic maintenance"@en ;
     skos:definition "maintenance of an item that is deferred or advanced in time and is performed when an unplanned opportunity becomes available"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "opportunity maintenance" ;
     skos:scopeNote ""@en .
 
-i14224:PerformanceObjective a skos:Concept ;
+vocab:PerformanceObjective a skos:Concept ;
     skos:altLabel "performance target"@en ;
     skos:definition "indicative level for the desired performance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "performance objective"@en ;
     skos:scopeNote ""@en .
 
-i14224:PerformanceRequirement a skos:Concept ;
+vocab:PerformanceRequirement a skos:Concept ;
     skos:altLabel "performance standard"@en ;
     skos:definition "required minimum level for the performance of a system"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "performance requirement"@en ;
     skos:scopeNote ""@en .
 
-i14224:PeriodicTest a skos:Concept ;
+vocab:PeriodicTest a skos:Concept ;
     skos:altLabel "proof test"@en ;
     skos:definition "planned operation performed at constant intervals in order to detect the potential hidden failures which can have occurred in the meantime "@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "periodic test"@en ;
     skos:scopeNote ""@en .
 
-i14224:Petrochemical a skos:Concept ;
+vocab:Petrochemical a skos:Concept ;
     skos:definition "business category producing chemicals derived from petroleum and used as a feedstock for the manufacture of a variety of plastics and other related products"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "petrochemical"@en ;
     skos:scopeNote ""@en .    
 
-i14224:PlannedMaintenance a skos:Concept ;
-    skos:altLabel "planned preventative maintenance"@en,
+vocab:PlannedMaintenance a skos:Concept ;
+    skos:altLabel "planned preventive maintenance"@en,
         "scheduled maintenance"@en ;
     skos:definition "maintenance carried out in accordance with a specified time schedule"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "planned maintenance"@en ;
     skos:scopeNote ""@en .
 
-i14224:PredictiveMaintenance a skos:Concept ;
+vocab:PredictiveMaintenance a skos:Concept ;
     skos:altLabel "PDM"@en,
         "PDM"@en ;
     skos:definition "maintenance based on the prediction of the future condition of an item estimated or calculated from a defined set of historic data and known future operational parameters"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "predictive maintenance"@en ;
     skos:scopeNote ""@en .
 
-i14224:PreventativeMaintenance a skos:Concept ;
+vocab:PreventiveMaintenance a skos:Concept ;
     skos:altLabel "PM"@en ;
     skos:definition "maintenance carried out to mitigate degradation and reduce the probability of failure"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
-    skos:prefLabel "preventative maintenance"@en ;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
+    skos:prefLabel "preventive maintenance"@en ;
     skos:scopeNote ""@en .
 
-i14224:RandomFailure a skos:Concept ;
+vocab:RandomFailure a skos:Concept ;
     skos:altLabel "stochastic failure"@en ;
     skos:definition "failure occurring in a random way"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "random failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:Redundancy a skos:Concept ;
+vocab:Redundancy a skos:Concept ;
     skos:definition "existence of more than one means for performing a required function of an item"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "redundancy"@en ;
     skos:scopeNote "Redundancy in IEC 61508 is called fault tolerance"@en .
 
-i14224:Reliability a skos:Concept ;
+vocab:Reliability a skos:Concept ;
     skos:definition "ability of an item to perform a required function under given conditions for a given time interval"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "reliability"@en ;
     skos:scopeNote "Redundancy in IEC 61508 is called fault tolerance"@en .
 
-i14224:ReliabilityData a skos:Concept ;
+vocab:ReliabilityData a skos:Concept ;
     skos:definition "data for reliability, maintainability and maintenance support performance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "reliability data"@en ;
     skos:scopeNote ""@en .
 
-i14224:RequiredFunction a skos:Concept ;
+vocab:RequiredFunction a skos:Concept ;
     skos:altLabel "required functionality"@en ;
     skos:definition "function or combination of functions of an item that is considered necessary to provide a given service"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "required function"@en ;
     skos:scopeNote ""@en .    
 
-i14224:SafetyCriticalEquipment a skos:Concept ;
+vocab:SafetyCriticalEquipment a skos:Concept ;
     skos:definition "equipment and items of permanent, temporary and portable equipment playing an important role in safety systems/ functions"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "safety critical equipment"@en ;
     skos:scopeNote ""@en .
 
-i14224:SafetyCriticalFailure a skos:Concept ;
+vocab:SafetyCriticalFailure a skos:Concept ;
     skos:definition "critical dangerous failures that are undetected"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "safety critical failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:SafetySystem a skos:Concept ;
+vocab:SafetySystem a skos:Concept ;
     skos:definition "system which is used to implement one or more safety functions"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "safety system"@en ;
     skos:scopeNote ""@en .
 
-i14224:SoftwareError a skos:Concept ;
+vocab:SoftwareError a skos:Concept ;
     skos:altLabel "software fault"@en ;
     skos:definition "erroneous result produced by the use of software product"@en ;
     skos:example "Bad code in a computer program resulting in an error"@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "software error"@en ;
     skos:scopeNote ""@en .
 
-i14224:SubUnit a skos:Concept ;
+vocab:SubUnit a skos:Concept ;
     skos:definition "assembly of items that provides a specific function that is required for the equipment unit within the main boundary to achieve its intended performance"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "subunit"@en ;
     skos:scopeNote ""@en .    
 
-i14224:SurveillancePeriod a skos:Concept ;
+vocab:SurveillancePeriod a skos:Concept ;
     skos:altLabel "monitoring period"@en ;
     skos:definition "interval of time (calendar time) between the start date and the end date of RM data collection"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "surveillance period"@en ;
     skos:scopeNote ""@en .
 
-i14224:SystematicFailure a skos:Concept ;
+vocab:SystematicFailure a skos:Concept ;
     skos:altLabel "deterministic failure"@en ;
     skos:definition "failure that consistently occurs under particular conditions of handling, storage or use"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "systematic failure"@en ;
     skos:scopeNote ""@en .
 
-i14224:TagNumber a skos:Concept ;
+vocab:TagNumber a skos:Concept ;
     skos:altLabel "functional location"@en ;
     skos:definition "unique code that identifies the equipment function and its physical location"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "tag number"@en ;
     skos:scopeNote ""@en .    
 
-i14224:Taxonomy a skos:Concept ;
+vocab:Taxonomy a skos:Concept ;
     skos:altLabel "breakdown structure"@en ;
     skos:definition "systematic classification of items into generic groups based on factors possibly common to several of the items"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "taxonomy"@en ;
     skos:scopeNote ""@en .
 
-i14224:Trip a skos:Concept ;
+vocab:Trip a skos:Concept ;
     skos:definition "shutdown of machinery from normal operating condition to full stop"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ; 
     skos:prefLabel "trip"@en ;
     skos:scopeNote ""@en .
 
-i14224:Turnaround a skos:Concept ;
+vocab:Turnaround a skos:Concept ;
     skos:altLabel "revision shutdown"@en,
         "shutdown"@en ;
     skos:definition "planned event wherein an entire process unit is taken off stream for revamp or renewal"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "turnaround"@en ;
     skos:scopeNote ""@en .       
 
-i14224:UpState a skos:Concept ;
+vocab:UpState a skos:Concept ;
     skos:altLabel "available state"@en ;
     skos:definition "state of being able to perform as required"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "up state"@en ;
     skos:scopeNote ""@en .
 
-i14224:UpTime a skos:Concept ;
+vocab:UpTime a skos:Concept ;
     skos:altLabel "available time"@en ;
     skos:definition "time interval during which an item is in an upstate"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "up time"@en ;
     skos:scopeNote ""@en .
 
-i14224:Upstream a skos:Concept ;
+vocab:Upstream a skos:Concept ;
     skos:definition "business category of the petroleum industry involving exploration and production"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ;
     skos:prefLabel "upstream"@en ;
     skos:scopeNote ""@en .
 
-i14224:Uncertainty a skos:Concept ;
+vocab:Uncertainty a skos:Concept ;
     skos:definition "<of a quantity> inability to determine accurately what is or will be the true value of a quantity"@en ;
     skos:example ""@en ;
-    skos:inScheme i14224:StandardISO14224;
+    skos:inScheme vocab:StandardISO14224;
+    skos:inScheme vocab:terms ; 
     skos:prefLabel "uncertainty"@en ;
     skos:scopeNote ""@en .
 
@@ -910,105 +1008,106 @@ i14224:Uncertainty a skos:Concept ;
 
 # Collections
 
-i14224:Clause3TermsAndDefinitions a skos:Collection ;
+vocab:Clause3TermsAndDefinitions a skos:Collection ;
+    skos:inScheme vocab:terms ;
     skos:member 
-        i14224:ActiveMaintenanceTime,
-        i14224:ActiveRepairTime,
-        i14224:Availability,
-        i14224:Boundary,
-        i14224:CommonCauseFailures,
-        i14224:CommonModeFailures,
-        i14224:ConditionBasedMaintenance,
-        i14224:CorrectiveMaintenance, 
-        i14224:CriticalFailure,
-        i14224:Cycle,
-        i14224:DegradedFailure,
-        i14224:Demand,
-        i14224:DesignLife,
-        i14224:DetectionMethod,
-        i14224:DownState,
-        i14224:Downtime,
-        i14224:Downstream,
-        i14224:EquipmentClass,
-        i14224:EquipmentData,
-        i14224:EquipmentType,
-        i14224:EquipmentUnit,
-        i14224:Error,
-        i14224:Failure,
-        i14224:FailureCause,
-        i14224:FailureData,
-        i14224:FailureDueToDemand,
-        i14224:FailureFrequency,
-        i14224:FailureImpact,
-        i14224:FailureMechanism,
-        i14224:FailureMode,
-        i14224:FailureOnDemand,
-        i14224:FailureRate,
-        i14224:Fault,
-        i14224:GenericReliabilityData,
-        i14224:HiddenFailure,
-        i14224:HumanError,
-        i14224:HumanFatigue,
-        i14224:IdleState,
-        i14224:IdleTime,
-        i14224:IncipientFailure,
-        i14224:IndentureLevel,
-        i14224:Integrity,
-        i14224:Item,
-        i14224:LatentFault,
-        i14224:LifeCycle,
-        i14224:LogisticDelay,
-        i14224:Maintainability,
-        i14224:MaintainableItem,
-        i14224:Maintenance,
-        i14224:MaintenanceConcept,
-        i14224:MaintenanceData,
-        i14224:MaintenanceImpact,
-        i14224:MaintenanceManHours,
-        i14224:MaintenancePlan,
-        i14224:MaintenanceRecord,
-        i14224:MaintenanceSupportability,
-        i14224:MeanCyclesToFailure,
-        i14224:MeanNumberOfCycles,
-        i14224:MeanActiveRepairTime, 
-        i14224:MeanElapsedTimeBetweenFailures,
-        i14224:MeanOverallRepairingTime,
-        i14224:MeanTimeToFailure,
-        i14224:MeanTimeToRepair,
-        i14224:MeanTimeToRestoration,
-        i14224:Midstream,
-        i14224:MobilizationTime,
-        i14224:Modification,
-        i14224:NonCriticalFailure,
-        i14224:OperatingState,
-        i14224:OperatingTime,
-        i14224:OpportunityMaintenance,
-        i14224:PerformanceObjective,
-        i14224:PerformanceRequirement,
-        i14224:PeriodicTest,
-        i14224:Petrochemical,
-        i14224:PlannedMaintenance,
-        i14224:PredictiveMaintenance,
-        i14224:PreventiveMaintenance,
-        i14224:RandomFailure,
-        i14224:Redundancy,
-        i14224:Reliability,
-        i14224:ReliabilityData,
-        i14224:RequiredFunction,
-        i14224:SafetyCriticalEquipment,
-        i14224:SafetyCriticalFailure,
-        i14224:SafetySystem,
-        i14224:SoftwareError,
-        i14224:SubUnit,
-        i14224:SurveillancePeriod,
-        i14224:SystematicFailure,
-        i14224:TagNumber,
-        i14224:Taxonomy,
-        i14224:Trip,
-        i14224:Turnaround,
-        i14224:Uncertainty,
-        i14224:UpState,
-        i14224:UpTime,
-        i14224:Upstream;
+        vocab:ActiveMaintenanceTime,
+        vocab:ActiveRepairTime,
+        vocab:Availability,
+        vocab:Boundary,
+        vocab:CommonCauseFailures,
+        vocab:CommonModeFailures,
+        vocab:ConditionBasedMaintenance,
+        vocab:CorrectiveMaintenance, 
+        vocab:CriticalFailure,
+        vocab:Cycle,
+        vocab:DegradedFailure,
+        vocab:Demand,
+        vocab:DesignLife,
+        vocab:DetectionMethod,
+        vocab:DownState,
+        vocab:Downtime,
+        vocab:Downstream,
+        vocab:EquipmentClass,
+        vocab:EquipmentData,
+        vocab:EquipmentType,
+        vocab:EquipmentUnit,
+        vocab:Error,
+        vocab:Failure,
+        vocab:FailureCause,
+        vocab:FailureData,
+        vocab:FailureDueToDemand,
+        vocab:FailureFrequency,
+        vocab:FailureImpact,
+        vocab:FailureMechanism,
+        vocab:FailureMode,
+        vocab:FailureOnDemand,
+        vocab:FailureRate,
+        vocab:Fault,
+        vocab:GenericReliabilityData,
+        vocab:HiddenFailure,
+        vocab:HumanError,
+        vocab:HumanFatigue,
+        vocab:IdleState,
+        vocab:IdleTime,
+        vocab:IncipientFailure,
+        vocab:IndentureLevel,
+        vocab:Integrity,
+        vocab:Item,
+        vocab:LatentFault,
+        vocab:LifeCycle,
+        vocab:LogisticDelay,
+        vocab:Maintainability,
+        vocab:MaintainableItem,
+        vocab:Maintenance,
+        vocab:MaintenanceConcept,
+        vocab:MaintenanceData,
+        vocab:MaintenanceImpact,
+        vocab:MaintenanceManHours,
+        vocab:MaintenancePlan,
+        vocab:MaintenanceRecord,
+        vocab:MaintenanceSupportability,
+        vocab:MeanCyclesToFailure,
+        vocab:MeanNumberOfCycles,
+        vocab:MeanActiveRepairTime, 
+        vocab:MeanElapsedTimeBetweenFailures,
+        vocab:MeanOverallRepairingTime,
+        vocab:MeanTimeToFailure,
+        vocab:MeanTimeToRepair,
+        vocab:MeanTimeToRestoration,
+        vocab:Midstream,
+        vocab:MobilizationTime,
+        vocab:Modification,
+        vocab:NonCriticalFailure,
+        vocab:OperatingState,
+        vocab:OperatingTime,
+        vocab:OpportunityMaintenance,
+        vocab:PerformanceObjective,
+        vocab:PerformanceRequirement,
+        vocab:PeriodicTest,
+        vocab:Petrochemical,
+        vocab:PlannedMaintenance,
+        vocab:PredictiveMaintenance,
+        vocab:PreventiveMaintenance,
+        vocab:RandomFailure,
+        vocab:Redundancy,
+        vocab:Reliability,
+        vocab:ReliabilityData,
+        vocab:RequiredFunction,
+        vocab:SafetyCriticalEquipment,
+        vocab:SafetyCriticalFailure,
+        vocab:SafetySystem,
+        vocab:SoftwareError,
+        vocab:SubUnit,
+        vocab:SurveillancePeriod,
+        vocab:SystematicFailure,
+        vocab:TagNumber,
+        vocab:Taxonomy,
+        vocab:Trip,
+        vocab:Turnaround,
+        vocab:Uncertainty,
+        vocab:UpState,
+        vocab:UpTime,
+        vocab:Upstream;
     skos:prefLabel "iso 14224 clause 3 terms and definition collection"@en .
 
