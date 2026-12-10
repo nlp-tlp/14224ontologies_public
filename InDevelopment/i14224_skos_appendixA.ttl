@@ -2683,8 +2683,8 @@ vocab:SubseaPipelineFlexible
     skos:prefLabel "Subsea flexible pipeline"@en ;
     vocab:mapsToTerm vocab:EquipmentType ;
     vocab:taxonomicLevelNumber "Level 7" ;
-    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
-    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPipelineClass ;
     skos:notation "FL"^^vocab:14224EqCodeLevel7 .
 
 ### https://iso14224.org/skos/SubseaPipelineRigid    
@@ -2694,8 +2694,8 @@ vocab:SubseaPipelineRigid
     skos:prefLabel "Subsea rigid pipeline"@en ;
     vocab:mapsToTerm vocab:EquipmentType ;
     vocab:taxonomicLevelNumber "Level 7" ;
-    vocab:taxonomicClassificationLevel vocab:EquipmentUnit ;
-    skos:broader vocab:EquipmentClass ;
+    vocab:taxonomicClassificationLevel vocab:SubUnit ;
+    skos:broader vocab:SubseaPipelineClass ;
     skos:notation "RI"^^vocab:14224EqCodeLevel7 .    
 
 ##############################################################################################################
